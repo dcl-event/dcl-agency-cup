@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><title>組み合わせを作る</title>
+<style>
+body{font:15px/1.7 sans-serif;padding:24px;max-width:980px}
+textarea{width:100%;height:220px;font:14px monospace}
+button{font-size:15px;padding:6px 16px;margin:8px 8px 8px 0}
+table{border-collapse:collapse;margin:12px 0}td,th{border:1px solid #ccc;padding:4px 10px}
+.top{background:#fff3c4}.err{color:#c00}.ok{color:#080}
+pre{background:#f4f4f4;padding:12px;white-space:pre-wrap}
+</style>
+<h2>1回戦の組み合わせを作る</h2>
+<p>1行に1人、<b>表示名, 事務所, 先月のダイヤ</b> をカンマで区切って貼ってください（スプレッドシートからのタブ区切りでも可）。</p>
+<textarea id="in" placeholder="ライバーA1, DCL, 1500000
+ライバーB1, 事務所B, 1200000"></textarea>
+<div><button id="go">組み合わせを作る</button><button id="again">もう一度抽選</button></div>
+<div id="msg"></div><div id="out"></div>
+<h3>cup-data.js に貼る部分</h3><pre id="code">（まだありません）</pre>
+<script>
+/* 並べ方（PLAN.md §3）
+   1. 先月のダイヤが多い順に並べる
+   2. 1・2位は山の両端、3・4位は残りの4分の1ずつ、5〜8位は8分の1ずつ（同じ組の中の位置は抽選）
+   3. 残りの人は空いた場所に抽選
+   4. 1回戦が同じ事務所同士なら、上位8人以外の中で入れ替える（直らなければ抽選からやり直し）
+   不戦勝は人数が 4・8・16・32 に届かないときだけ。誰に付くかは抽選。 */
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// 山の上から順に「何番目に強い人が入る場所か」を返す（1,16,8,9,…の並び）
+function seedOrder(size) { let o = [1, 2]; while (o.length < size) { const n = o.length * 2 + 1; o = o.flatMap(s => [s, n - s]); } return o; }
+
+function parse(txt) {
+  return txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(l => {
+    const c = l.split(/\t|,|，/).map(s => s.trim());
+    return { name: c[0], agency: c[1] || "", dia: Number((c[2] || "0").replace(/[^\d]/g, "")) };
+  });
+}
+
+function draw(ppl) {
+  const n = ppl.length; let size = 2; while (size < n) size *= 2;
+  const ranked = ppl.slice().sort((a, b) => b.dia - a.dia).map((p, i) => ({ ...p, rank: i + 1 }));
+  const order = seedOrder(size);                 // 位置 → 強さ番号
+  const pos = r => order.indexOf(r);             // 強さ番号 → 位置
+  const slots = Array(size).fill(null);
+  // 上位の組：[1,2] [3,4] [5..8]。組の中で位置を抽選
+  const tiers = [[1, 2], [3, 4], [5, 6, 7, 8]];
+  const fixed = new Set();
+  for (const t of tiers) {
+    const ps = shuffle(t.filter(r => r <= size).map(pos));
+    t.forEach((r, i) => { if (r <= n && ps[i] != null) { slots[ps[i]] = ranked[r - 1]; fixed.add(ps[i]); } });
+  }
+  const free = shuffle([...Array(size).keys()].filter(i => !fixed.has(i)));
+  // 不戦勝：誰かと組になる空き場所に入れる（不戦勝同士にならないように）
+  let byes = size - n; const byeSet = new Set();
+  for (const i of free) { if (!byes) break; const mate = i ^ 1; if (!byeSet.has(mate)) { byeSet.add(i); byes--; } }
+  const rest = shuffle(ranked.filter(p => p.rank > 8 || p.rank > size));
+  for (const i of free) if (!byeSet.has(i) && !slots[i]) slots[i] = rest.shift();
+  return { size, slots, fixed };
+}
+
+function sameAg(s, k) { const a = s[2 * k], b = s[2 * k + 1]; return a && b && a.agency && a.agency === b.agency; }
+function fix(d) {
+  const s = d.slots, M = d.size / 2;
+  for (let tries = 0; tries < 200; tries++) {
+    const bad = [...Array(M).keys()].filter(k => sameAg(s, k));
+    if (!bad.length) return true;
+    const k = bad[0]; const i = d.fixed.has(2 * k + 1) ? 2 * k : 2 * k + 1;   // 動かすのは上位8人以外
+    if (d.fixed.has(i) || !s[i]) return false;
+    const cand = shuffle([...Array(d.size).keys()].filter(j => j !== i && s[j] && !d.fixed.has(j) && (j >> 1) !== k));
+    let done = false;
+    for (const j of cand) { [s[i], s[j]] = [s[j], s[i]]; if (!sameAg(s, k) && !sameAg(s, j >> 1)) { done = true; break; } [s[i], s[j]] = [s[j], s[i]]; }
+    if (!done) return false;
+  }
+  return false;
+}
+
+const RN = { 2: ["決勝"], 4: ["準決勝", "決勝"], 8: ["準々決勝", "準決勝", "決勝"], 16: ["1回戦", "準々決勝", "準決勝", "決勝"], 32: ["1回戦", "2回戦", "準々決勝", "準決勝", "決勝"] };
+function run() {
+  const ppl = parse(document.getElementById("in").value);
+  const msg = document.getElementById("msg");
+  if (ppl.length < 2) { msg.innerHTML = '<p class="err">2人以上入れてください。</p>'; return; }
+  if (ppl.length > 32) { msg.innerHTML = '<p class="err">32人までです。</p>'; return; }
+  let d, ok = false;
+  for (let t = 0; t < 500 && !ok; t++) { d = draw(ppl); ok = fix(d); }
+  const s = d.slots, M = d.size / 2, names = RN[d.size];
+  msg.innerHTML = ok ? `<p class="ok">✓ ${ppl.length}名・${d.size}枠。1回戦はすべて別の事務所同士です。</p>`
+                     : `<p class="err">✗ 1回戦に同じ事務所同士が残りました（1つの事務所の人数が多すぎる可能性）。人の手で直してください。</p>`;
+  const cell = p => p ? `${p.name}（${p.agency}）<br><small>${p.rank}位・${p.dia.toLocaleString()}</small>` : "不戦勝";
+  document.getElementById("out").innerHTML = `<table><tr><th>${names[0]}</th><th>A</th><th>B</th></tr>` +
+    [...Array(M).keys()].map(k => `<tr><td>${k + 1}</td>` + [s[2 * k], s[2 * k + 1]].map(p => `<td class="${p && p.rank <= 8 ? "top" : ""}">${cell(p)}</td>`).join("") + "</tr>").join("") +
+    `</table><p><small>黄色＝上位8人（強い人同士が遠くになる場所に置いた人）</small></p>`;
+  // cup-data.js 用（ダイヤ数はページに出さないので書き出さない）
+  const P = p => p ? `{ seed: ${p.rank}, name: ${JSON.stringify(p.name)}, agency: ${JSON.stringify(p.agency)} }` : "null";
+  const ags = [...new Set(ppl.map(p => p.agency))];
+  document.getElementById("code").textContent =
+`  agencies: [
+${ags.map(a => `    { name: ${JSON.stringify(a)}, contact: "" }`).join(",\n")}
+  ],
+  skeleton: [
+${names.map((nm, i) => `    { name: "${nm}", n: ${M >> i} }`).join(",\n")}
+  ],
+  entrants: [
+${s.filter(Boolean).sort((a, b) => a.rank - b.rank).map(p => "    " + P(p)).join(",\n")}
+  ],
+  rounds: [
+    { name: "${names[0]}", date: "", matches: [
+${[...Array(M).keys()].map(k => {
+  const a = s[2 * k], b = s[2 * k + 1];
+  const bye = !a || !b; const w = !a ? '"b"' : !b ? '"a"' : '""';
+  return `      { id: "R1-${k + 1}", at: "", a: ${P(a)}, b: ${P(b)}, winner: ${bye ? w : '""'} }`;
+}).join(",\n")}
+    ]}
+  ]`;
+}
+document.getElementById("go").onclick = run;
+document.getElementById("again").onclick = run;
+</script>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><title>データ確認</title>
+<body style="font:15px/1.7 sans-serif;padding:24px"><h2>cup-data.js の確認</h2><ul id="o"></ul>
+<script src="../assets/cup-data.js"></script>
+<script>
+// ・1回戦が同じ事務所同士になっていないか ・事務所の書き方の揺れ ・seed の重複
+const D = window.CUP, out = [], li = t => out.push(t);
+const known = new Set((D.agencies||[]).map(a=>a.name)), seeds = new Set();
+for (const e of D.entrants) {
+  if (seeds.has(e.seed)) li(`✗ seed ${e.seed} が重複`); seeds.add(e.seed);
+  if (!known.has(e.agency)) li(`✗ ${e.name} の事務所「${e.agency}」が agencies に無い（表記揺れ？）`);
+}
+for (const m of ((D.rounds[0]||{}).matches||[]))
+  if (m.a && m.b && m.a.agency === m.b.agency) li(`✗ ${m.id}: ${m.a.name} vs ${m.b.name} が同じ事務所（${m.a.agency}）`);
+const cnt = {}; D.entrants.forEach(e => cnt[e.agency]=(cnt[e.agency]||0)+1);
+li(`事務所ごとの人数：${Object.entries(cnt).map(([k,v])=>k+" "+v+"名").join(" ／ ") || "まだ0名"}`);
+if (!out.some(t=>t.startsWith("✗"))) li("✓ 問題なし");
+document.getElementById("o").innerHTML = out.map(t=>`<li>${t}</li>`).join("");
+</script></body></html>
