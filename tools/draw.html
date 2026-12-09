@@ -8,9 +8,9 @@ table{border-collapse:collapse;margin:12px 0}td,th{border:1px solid #ccc;padding
 pre{background:#f4f4f4;padding:12px;white-space:pre-wrap}
 </style>
 <h2>1回戦の組み合わせを作る</h2>
-<p>1行に1人、<b>表示名, 事務所, 先月のダイヤ</b> をカンマで区切って貼ってください（スプレッドシートからのタブ区切りでも可）。</p>
-<textarea id="in" placeholder="ライバーA1, DCL, 1500000
-ライバーB1, 事務所B, 1200000"></textarea>
+<p>1行に1人、<b>表示名, 事務所, 先月のダイヤ, TikTokのID</b> をカンマで区切って貼ってください（スプレッドシートからのタブ区切りでも可）。<br>TikTokのIDは@なし。顔写真は <code>assets/avatars/&lt;ID&gt;.webp</code> を置くと出ます。</p>
+<textarea id="in" placeholder="ライバーA1, DCL, 1500000, liver_a1
+ライバーB1, 事務所B, 1200000, liver_b1"></textarea>
 <div><button id="go">組み合わせを作る</button><button id="again">もう一度抽選</button></div>
 <div id="msg"></div><div id="out"></div>
 <h3>cup-data.js に貼る部分</h3><pre id="code">（まだありません）</pre>
@@ -28,7 +28,7 @@ function seedOrder(size) { let o = [1, 2]; while (o.length < size) { const n = o
 function parse(txt) {
   return txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(l => {
     const c = l.split(/\t|,|，/).map(s => s.trim());
-    return { name: c[0], agency: c[1] || "", dia: Number((c[2] || "0").replace(/[^\d]/g, "")) };
+    return { name: c[0], agency: c[1] || "", dia: Number((c[2] || "0").replace(/[^\d]/g, "")), user: (c[3] || "").replace(/^@/, "") };
   });
 }
 
@@ -86,7 +86,7 @@ function run() {
     [...Array(M).keys()].map(k => `<tr><td>${k + 1}</td>` + [s[2 * k], s[2 * k + 1]].map(p => `<td class="${p && p.rank <= 8 ? "top" : ""}">${cell(p)}</td>`).join("") + "</tr>").join("") +
     `</table><p><small>黄色＝上位8人（強い人同士が遠くになる場所に置いた人）</small></p>`;
   // cup-data.js 用（ダイヤ数はページに出さないので書き出さない）
-  const P = p => p ? `{ seed: ${p.rank}, name: ${JSON.stringify(p.name)}, agency: ${JSON.stringify(p.agency)} }` : "null";
+  const P = p => p ? `{ seed: ${p.rank}, name: ${JSON.stringify(p.name)}${p.user ? `, user: ${JSON.stringify(p.user)}` : ""}, agency: ${JSON.stringify(p.agency)} }` : "null";
   const ags = [...new Set(ppl.map(p => p.agency))];
   document.getElementById("code").textContent =
 `  agencies: [

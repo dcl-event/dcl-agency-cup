@@ -6,20 +6,24 @@
 <title>🏆（仮称）DCL事務所横断トーナメント ／ 山割り</title>
 <link rel="icon" href="assets/dcl_mark.png">
 <link rel="apple-touch-icon" href="assets/dcl_mark.png">
-<meta property="og:title" content="（仮称）DCL事務所横断トーナメント ／ 山割り">
-<meta property="og:description" content="1vs1、負けたら終わり。勝ち上がりを見届けてください。事務所の垣根を越えた1vs1の勝ち抜き戦。">
+<meta property="og:title" content="🏆（仮称）DCL事務所横断トーナメント ／ 山割り">
+<meta property="og:description" content="事務所の垣根を越えた1vs1の勝ち抜き戦。勝ち上がりを見届けてください。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Jost:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Serif+JP:wght@900&display=swap" rel="stylesheet">
 <style>
+.wonote{margin:16px 0 0;padding:12px 15px;border:1px dashed var(--line-lt,#323845);border-radius:10px;
+  font-size:12.5px;line-height:1.9;color:var(--muted,#8b909d)}
+.wonote b{color:var(--ink,#eef0f4)}
+
 :root{
   --void:#08090c; --panel:#12141a; --panel2:#181b23; --sunk:#0d0f14;
-  --line:#252932; --line-lt:#323845;
+  --line:#2a2236; --line-lt:#3a3048;
   --ink:#eef0f4; --ink-dim:#c4c9d4; --muted:#8b909d;
-  --blood:#e8507a; --blood-dk:#b8406a; --blood-soft:rgba(232,80,122,.12);
-  --dcl-p:#9a5cd2; --dcl-r:#e8507a; --dcl-o:#f5a020; --dcl-grad:linear-gradient(135deg,#9a5cd2 0%,#e8507a 50%,#f5a020 100%);
-  --corner:#9a5cd2; --corner-soft:rgba(61,123,255,.12);
-  --gold:#f5a020; --gold-lt:#ffc870; --gold-soft:rgba(245,160,32,.12);
+  --blood:#e8507a; --blood-dk:#6b3a9a; --blood-soft:rgba(232,80,122,.14);
+  --dcl-p:#9a5cd2; --dcl-r:#e8507a; --dcl-o:#f5a020;
+  --corner:#3d7bff; --corner-soft:rgba(61,123,255,.12);
+  --gold:#f5a020; --gold-lt:#ffd9a8; --gold-soft:rgba(245,160,32,.16);
   --silver:#c9ced8; --live:#28c76f;
 }
 *{box-sizing:border-box}
@@ -28,8 +32,9 @@ body{
   font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;
   color:var(--ink); line-height:1.55; -webkit-font-smoothing:antialiased;
   background:
-    radial-gradient(900px 420px at 50% -6%, rgba(154,92,210,.20) 0%, rgba(154,92,210,0) 62%),
-    radial-gradient(700px 380px at 100% 4%, rgba(245,160,32,.10) 0%, rgba(245,160,32,0) 58%),
+    radial-gradient(1000px 470px at 50% -6%, rgba(245,160,32,.26) 0%, rgba(245,160,32,0) 64%),
+    radial-gradient(620px 340px at 6% 10%, rgba(154,92,210,.22) 0%, rgba(154,92,210,0) 60%),
+    radial-gradient(760px 400px at 100% 2%, rgba(154,92,210,.30) 0%, rgba(154,92,210,0) 60%),
     radial-gradient(700px 400px at 0% 10%, rgba(61,123,255,.10) 0%, rgba(61,123,255,0) 55%),
     linear-gradient(180deg,#0b0c11 0%, var(--void) 60%);
   background-attachment:fixed;
@@ -46,24 +51,23 @@ header.hero{position:relative;overflow:hidden;border-radius:20px;padding:26px 20
   box-shadow:0 18px 40px rgba(0,0,0,.6)}
 header.hero::before{content:"";position:absolute;left:-30%;top:-40%;width:160%;height:80%;
   transform:rotate(-14deg);pointer-events:none;
-  background:linear-gradient(90deg,rgba(154,92,210,0) 0%,rgba(154,92,210,.30) 45%,rgba(154,92,210,0) 100%)}
+  background:linear-gradient(90deg,rgba(232,80,122,0) 0%,rgba(232,80,122,.30) 45%,rgba(232,80,122,0) 100%)}
 header.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px)}
 .hero .inner{position:relative}
 .hero .eyebrow{font-family:'Jost',sans-serif;font-size:11px;font-weight:700;letter-spacing:.24em;
   text-transform:uppercase;color:var(--gold)}
-.hero .mark{font-family:'Anton',sans-serif;font-size:clamp(50px,16vw,80px);line-height:.92;
+.hero .mark{display:inline-block;font-family:'Anton',sans-serif;font-size:clamp(50px,16vw,80px);line-height:.92;
   letter-spacing:.02em;margin:7px 0 2px;color:#fff;
-  text-shadow:0 0 32px rgba(154,92,210,.45), 0 2px 0 rgba(0,0,0,.5)}
-.hero .mark{display:inline-block;background:linear-gradient(90deg,#9a5cd2 0%,#e8507a 52%,#f5a020 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}
-.hero .mark em{font-style:normal}
+  text-shadow:0 0 32px rgba(232,80,122,.45), 0 2px 0 rgba(0,0,0,.5)}
+.hero .mark em{font-style:normal;color:var(--blood)}
 .hero .jp{font-weight:800;font-size:14px;color:var(--ink-dim);margin-top:5px}
 .hero .tagline{font-weight:700;font-size:13px;color:var(--gold-lt);margin-top:9px}
 .hero .metarow{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
 .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px;
   font-size:12px;font-weight:700;border:1px solid var(--line-lt);background:rgba(255,255,255,.04);
   color:var(--ink-dim);white-space:nowrap}
-.pill.hot{border-color:rgba(154,92,210,.5);background:var(--blood-soft);color:#ffb9c4}
+.pill.hot{border-color:rgba(232,80,122,.5);background:var(--blood-soft);color:#ffb9c4}
 .pill.gold{border-color:rgba(245,160,32,.5);background:var(--gold-soft);color:var(--gold-lt)}
 .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--live);
   box-shadow:0 0 0 0 rgba(40,199,111,.6);animation:pulse 2s infinite}
@@ -84,7 +88,7 @@ header.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
   border:1px solid var(--line-lt);background:var(--panel);
   box-shadow:0 16px 36px rgba(0,0,0,.55)}
 .fight .fh{display:flex;align-items:center;gap:9px;padding:11px 15px;
-  background:linear-gradient(90deg,rgba(154,92,210,.20),rgba(61,123,255,.14));
+  background:linear-gradient(90deg,rgba(232,80,122,.20),rgba(61,123,255,.14));
   border-bottom:1px solid var(--line)}
 .fight .fh .lb{font-family:'Jost',sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.2em;
   text-transform:uppercase;color:#fff}
@@ -93,7 +97,21 @@ header.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
   color:rgba(255,255,255,.72);margin-left:auto;white-space:nowrap}
 .bout{display:grid;grid-template-columns:1fr 54px 1fr;align-items:stretch}
 .corner{padding:18px 12px 16px;text-align:center;position:relative;min-width:0}
-.corner.red{background:linear-gradient(180deg,rgba(154,92,210,.13),transparent 78%)}
+.corner.red{background:linear-gradient(180deg,rgba(232,80,122,.13),transparent 78%)}
+.corner.green{background:linear-gradient(180deg,rgba(60,190,140,.13),transparent 78%)}
+.corner.green .cn{color:#54d6a4}
+/* 3人バトル：VSの柱をやめて3枠を等分に並べる */
+.bout.three,.mcard .bout.three{grid-template-columns:1fr 1fr 1fr}
+.bout.three .corner{padding:16px 6px 14px}
+.bout.three .corner+.corner{border-left:1px solid rgba(255,255,255,.08)}
+.bout.three .corner .nm{font-size:clamp(12px,3.2vw,15px)}
+.bout.three .corner .cn{font-size:8.5px;letter-spacing:.1em}
+/* トーナメント表の中の3人バトル */
+.bmatch.three{border-color:rgba(84,214,164,.45)}
+.bmatch .m3{position:absolute;left:0;top:0;font-family:'Jost',sans-serif;font-size:8.5px;
+  font-weight:700;letter-spacing:.12em;color:#06130e;background:#54d6a4;
+  padding:2px 6px;border-radius:0 0 6px 0}
+.bmatch.three .bslot:first-of-type{margin-top:12px}
 .corner.blue{background:linear-gradient(180deg,rgba(61,123,255,.13),transparent 78%)}
 .corner .cn{font-family:'Jost',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.18em;
   text-transform:uppercase}
@@ -110,7 +128,7 @@ header.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
 .vsmid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
   background:var(--sunk);border-left:1px solid var(--line);border-right:1px solid var(--line)}
 .vsmid b{font-family:'Anton',sans-serif;font-size:20px;color:var(--blood);line-height:1;
-  text-shadow:0 0 16px rgba(154,92,210,.5)}
+  text-shadow:0 0 16px rgba(232,80,122,.5)}
 .fight .cd{display:flex;gap:7px;padding:13px 14px 15px;border-top:1px solid var(--line);
   background:var(--sunk)}
 .fight .cd div{flex:1;text-align:center;background:rgba(255,255,255,.03);
@@ -167,7 +185,7 @@ header.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
   border-radius:50%;background:var(--sunk);border:2px solid var(--line)}
 .step.done i{background:var(--blood);border-color:var(--blood)}
 .step.cur i{background:var(--void);border-color:var(--blood);
-  box-shadow:0 0 0 4px rgba(154,92,210,.18)}
+  box-shadow:0 0 0 4px rgba(232,80,122,.18)}
 .step.fin i{border-color:var(--gold)}
 .step.fin.done i{background:var(--gold);border-color:var(--gold)}
 .step b{display:block;font-size:11.5px;font-weight:800;margin-top:7px;color:var(--ink-dim);
@@ -192,13 +210,30 @@ header.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
 .ch.out{border-color:var(--line);background:transparent;color:var(--muted);opacity:.65}
 .ch.out .t{text-decoration:line-through;text-decoration-thickness:1px}
 .ch.out .s{color:var(--muted)}
+/* ── 顔写真（出場者のチップと、山割りの行）────────────────
+   assets/avatars/<TikTokユーザー名>.webp。無い人は頭文字の丸を出します。 */
+.avw{position:relative;flex:none;display:grid;place-items:center;border-radius:50%;
+  box-shadow:0 0 0 1.5px rgba(245,160,32,.5), 0 2px 8px rgba(0,0,0,.5)}
+.ch .avw{width:24px;height:24px;margin-left:-4px}
+.bslot .avw{width:28px;height:28px}
+.avw img,.avw .mo{width:100%;height:100%;border-radius:50%;display:block}
+.avw img{object-fit:cover;background:var(--sunk)}
+.avw .mo{display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--gold-lt);
+  background:linear-gradient(160deg,#2b2f41,#14161e)}
+.bslot .avw .mo{font-size:12px}
+.avw.empty{box-shadow:0 0 0 1.5px var(--line);opacity:.35;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 3px,transparent 3px 6px)}
+.ch.out .avw{box-shadow:0 0 0 1.5px var(--line);filter:grayscale(1);opacity:.55}
+.bslot.lose .avw{filter:grayscale(1)}
+.bslot.win .avw{box-shadow:0 0 0 2px var(--gold), 0 0 12px rgba(245,160,32,.5)}
+@media(max-width:480px){.ch .avw{width:22px;height:22px}.bslot .avw{width:26px;height:26px}}
 .survive .outhd{font-size:11.5px;font-weight:700;color:var(--muted);margin:15px 0 9px;
   padding-top:13px;border-top:1px solid var(--line)}
 
 /* ══════════ トーナメント表（強化版） ══════════ */
 .brpanel{position:relative;overflow:hidden;border-radius:18px;border:1px solid var(--line-lt);
   background:radial-gradient(600px 260px at 88% 12%, rgba(245,160,32,.10), transparent 62%),
-             radial-gradient(500px 240px at 6% 88%, rgba(154,92,210,.10), transparent 60%),
+             radial-gradient(500px 240px at 6% 88%, rgba(232,80,122,.10), transparent 60%),
              var(--sunk);
   box-shadow:0 16px 36px rgba(0,0,0,.55)}
 .brpanel::after{content:"";position:absolute;inset:0;pointer-events:none;
@@ -225,9 +260,9 @@ header.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
   clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
 .bmatch.done{border-color:rgba(245,160,32,.34);
   background:linear-gradient(160deg,#1c1a12,#10131a)}
-.bmatch.next{border-color:rgba(154,92,210,.6);
+.bmatch.next{border-color:rgba(232,80,122,.6);
   background:linear-gradient(160deg,#221217,#10131a);
-  box-shadow:0 0 0 3px rgba(154,92,210,.10), 0 0 22px rgba(154,92,210,.22)}
+  box-shadow:0 0 0 3px rgba(232,80,122,.10), 0 0 22px rgba(232,80,122,.22)}
 .bmatch .mtag{position:absolute;right:0;top:0;font-family:'Jost',sans-serif;font-size:8.5px;
   font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
   padding:2px 7px;background:rgba(255,255,255,.05)}
@@ -268,7 +303,7 @@ header.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
 .legend i{display:inline-block;width:13px;height:13px;flex:0 0 auto;
   clip-path:polygon(3px 0,100% 0,100% calc(100% - 3px),calc(100% - 3px) 100%,0 100%,0 3px)}
 .legend i.g{background:var(--gold)}
-.legend i.r{background:transparent;border:1.5px solid var(--blood);box-shadow:0 0 8px rgba(154,92,210,.4)}
+.legend i.r{background:transparent;border:1.5px solid var(--blood);box-shadow:0 0 8px rgba(232,80,122,.4)}
 .legend i.l{background:var(--line-lt)}
 .legend i.b{background:transparent;border:1.5px dashed var(--line-lt)}
 .bfinal{flex:0 0 178px;display:flex;flex-direction:column;justify-content:center;padding-top:44px}
@@ -300,9 +335,9 @@ header.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
   border-radius:18px;border:1px solid var(--line-lt);background:var(--panel);
   box-shadow:0 14px 32px rgba(0,0,0,.5)}
 .mcard.done{border-color:rgba(245,160,32,.34)}
-.mcard.next{border-color:rgba(154,92,210,.6);box-shadow:0 0 26px rgba(154,92,210,.16)}
+.mcard.next{border-color:rgba(232,80,122,.6);box-shadow:0 0 26px rgba(232,80,122,.16)}
 .mcard .mh{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);
-  background:linear-gradient(90deg,rgba(154,92,210,.16),rgba(61,123,255,.10))}
+  background:linear-gradient(90deg,rgba(232,80,122,.16),rgba(61,123,255,.10))}
 .mcard .mh .rn{font-weight:800;font-size:12.5px;color:#fff}
 .mcard .mh .id{font-family:'Jost',sans-serif;font-size:10px;font-weight:800;letter-spacing:.12em;
   text-transform:uppercase;color:rgba(255,255,255,.6)}
@@ -336,10 +371,10 @@ header.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:
     radial-gradient(900px 300px at 50% -40%, rgba(245,160,32,.26), rgba(245,160,32,0) 68%),
     linear-gradient(180deg,#1a1710 0%,#101118 62%,var(--panel) 100%);
-  box-shadow:0 22px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,221,138,.18)}
+  box-shadow:0 22px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,200,112,.18)}
 .champ::before{content:"";position:absolute;inset:-60% -20%;pointer-events:none;opacity:.5;
   background:repeating-conic-gradient(from 0deg at 50% 0%,
-    rgba(255,221,138,.10) 0deg 6deg, rgba(255,221,138,0) 6deg 14deg);
+    rgba(255,200,112,.10) 0deg 6deg, rgba(255,200,112,0) 6deg 14deg);
   animation:rays 26s linear infinite}
 @keyframes rays{to{transform:rotate(360deg)}}
 .champ::after{content:"";position:absolute;left:-40%;top:0;width:40%;height:100%;pointer-events:none;
@@ -389,9 +424,19 @@ header.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
 .linkbox a:hover{transform:translateY(-2px)}
 .linkbox a::after{content:"›";color:var(--blood);font-size:20px;line-height:1}
 .note{font-size:11.5px;color:var(--muted);line-height:1.7;margin:14px 2px 0}
+/* ── 仮の山割りバナー（確定したら data 側の provisional を消すだけで非表示になる） ── */
+.prov{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;padding:13px 15px;border-radius:12px;
+  background:linear-gradient(180deg,rgba(245,160,32,.15),rgba(245,160,32,.05));
+  border:1px solid rgba(245,160,32,.46)}
+.prov .pv-tag{flex:none;font-weight:800;font-size:12.5px;letter-spacing:.1em;color:#1a0d14;
+  background:var(--gold);border-radius:6px;padding:4px 10px;margin-top:1px}
+.prov .pv-tx{font-size:13px;line-height:1.75;color:var(--ink-dim)}
+.prov .pv-tx b{display:block;color:var(--gold-lt);font-size:14.5px;margin-bottom:3px;letter-spacing:.02em}
+.prov .pv-tx u{text-decoration:none;color:var(--gold-lt);font-weight:700}
+@media(max-width:480px){.prov{padding:11px 12px;gap:10px}.prov .pv-tx{font-size:12.5px}.prov .pv-tx b{font-size:13.5px}}
 footer{text-align:center;font-size:12px;color:#5e636e;margin-top:38px;
   font-family:'Jost',sans-serif;letter-spacing:.06em}
-.demobar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(154,92,210,.94);
+.demobar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(232,80,122,.94);
   color:#fff;font-size:12px;font-weight:700;padding:9px 14px;text-align:center;line-height:1.5}
 .demobar b{font-family:'Jost',sans-serif;letter-spacing:.16em;margin-right:8px;
   background:rgba(0,0,0,.28);padding:2px 8px;border-radius:999px}
@@ -407,11 +452,11 @@ body.has-demo .wrap{padding-bottom:104px}
 /* 走る光の筋 */
 #intro .streak{position:absolute;left:50%;top:50%;width:0;height:2px;transform:translate(-50%,-50%);
   background:linear-gradient(90deg,transparent,var(--blood),#fff,var(--blood),transparent);
-  box-shadow:0 0 22px rgba(154,92,210,.9);animation:streak .5s .05s cubic-bezier(.2,.8,.2,1) forwards}
+  box-shadow:0 0 22px rgba(232,80,122,.9);animation:streak .5s .05s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes streak{0%{width:0;opacity:0}25%{opacity:1}100%{width:min(680px,92vw);opacity:.85}}
 /* 赤いフラッシュ */
 #intro .flash{position:absolute;inset:0;pointer-events:none;opacity:0;
-  background:radial-gradient(circle at 50% 50%, rgba(154,92,210,.55) 0%, rgba(154,92,210,0) 62%);
+  background:radial-gradient(circle at 50% 50%, rgba(232,80,122,.55) 0%, rgba(232,80,122,0) 62%);
   animation:flash .5s .62s ease-out forwards}
 @keyframes flash{0%{opacity:0;transform:scale(.6)}18%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
 /* 縦のライト */
@@ -426,7 +471,7 @@ body.has-demo .wrap{padding-bottom:104px}
 #intro .word{position:relative;font-family:'Anton',sans-serif;
   font-size:clamp(64px,21vw,140px);line-height:.9;color:#fff;letter-spacing:.02em;
   margin:12px 0 0;opacity:0;animation:slam .5s .58s cubic-bezier(.16,1.3,.3,1) forwards}
-#intro .word em{font-style:normal;color:var(--dcl-r);background:var(--dcl-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#intro .word em{font-style:normal;color:var(--blood)}
 @keyframes slam{0%{opacity:0;transform:scale(1.55);filter:blur(9px)}
   70%{opacity:1;transform:scale(.985);filter:blur(0)}100%{opacity:1;transform:scale(1)}}
 /* 色ズレ（収束） */
@@ -459,6 +504,120 @@ body.has-demo .wrap{padding-bottom:104px}
 body.intro-on{overflow:hidden}
 @media (prefers-reduced-motion:reduce){#intro{display:none!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ── 金属の質感 ──
+   ベース＝面の明暗（縦）。その上を、斜めのハイライトが一方向に流れる。
+   往復させると「横一直線が行き来する」ように見えて金属に見えないので片道ループ。 */
+#intro .word, .hero .mark, .champ .nm, .champ .ttl{
+  background-image:
+    linear-gradient(104deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.92) 47.5%,
+      rgba(255,255,255,.28) 51%, rgba(255,255,255,.75) 54%, rgba(255,255,255,0) 61%),
+    linear-gradient(90deg,#b07ae6 0%,#9a5cd2 18%,#e8507a 50%,#f5a020 82%,#ffc060 100%);
+  background-size:300% 100%, 100% 100%;
+  background-position:175% 0, 0 0;
+  background-repeat:no-repeat;
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:transparent;
+  text-shadow:none;
+  filter:drop-shadow(0 2px 0 rgba(0,0,0,.55)) drop-shadow(0 0 30px rgba(232,80,122,.55));
+}
+#intro .word{animation:slam .5s .58s cubic-bezier(.16,1.3,.3,1) forwards,
+                       sheen 4.2s 1.15s linear infinite}
+.hero .mark, .champ .nm, .champ .ttl{animation:sheen 4.2s linear infinite}
+.champ .nm, .champ .ttl{filter:drop-shadow(0 1px 0 rgba(0,0,0,.5)) drop-shadow(0 0 22px rgba(232,80,122,.55))}
+#intro .cry--unused{filter:drop-shadow(0 0 18px rgba(232,80,122,.55))}
+#intro .word em, .hero .mark em{
+  -webkit-text-fill-color:transparent; color:transparent; background:none; filter:none;
+}
+@keyframes sheen{from{background-position:175% 0, 0 0} to{background-position:-85% 0, 0 0}}
+
+/* スプラッシュの線とプレートも金属に */
+#intro .bar{background:linear-gradient(90deg,#b07ae6 0%,#9a5cd2 18%,#e8507a 50%,#f5a020 82%,#ffc060 100%) !important;height:3px}
+#intro .streak{background:linear-gradient(90deg,transparent,rgba(232,80,122,.55),#fff,rgba(232,80,122,.55),transparent) !important;height:3px}
+#intro .plate{border-color:rgba(232,80,122,.55) !important;color:#ffc98a !important;
+  background:linear-gradient(104deg,rgba(255,255,255,.05),rgba(255,255,255,.14) 48%,rgba(255,255,255,.03))}
+#intro .plate b{color:#ffc98a}
+#intro .kicker{color:#ffc98a}
+
+@media(prefers-reduced-motion:reduce){
+  #intro .word,.hero .mark,.champ .nm,.champ .ttl{
+    animation:none;background-position:52% 0,0 0}
+}
+
+/* 名前の横のTikTokリンク。同じ表示名の人がいるので、本人のアカウントへ飛べるようにしてあります */
+.ttl{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  width:21px;height:21px;margin-left:6px;border-radius:6px;vertical-align:-4px;
+  text-decoration:none;color:var(--muted);background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.15);
+  transition:color .15s,background .15s,border-color .15s}
+.ttl svg{display:block;width:11px;height:11px;fill:currentColor}
+.ttl:hover,.ttl:focus-visible{color:#fff;background:rgba(255,255,255,.18);
+  border-color:rgba(255,255,255,.36)}
+.ttl:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* 山割りの行では、名前のすぐ横に置く（行の右端だとNEXTバッジと重なるため） */
+.bslot .n{flex:0 1 auto}
+.bslot .ttl{margin-left:0;margin-right:auto}
+@media(max-width:480px){.ttl{width:24px;height:24px}.ttl svg{width:12px;height:12px}}
+
+/* 優勝したことがある人の王冠。シード番号の四角をそのまま使っています。
+   金色のベタ塗りは「その試合に勝った人」の色なので、こちらは細枠にして役割を分けています。 */
+.s.cr{width:auto;height:20px;flex:0 0 auto;display:inline-flex;align-items:center;
+  padding:0;background:none;box-shadow:none;clip-path:none}
+.s.cr svg{display:block}
+/* 色はページの色ではなく「優勝した大会の色」で固定します。
+   黄色のページでも、赤で優勝した人の王冠は赤いままにするためです。 */
+.s.cr .pl{fill:rgba(255,200,61,.08);stroke:#ffc83d;stroke-width:1;opacity:.75}
+.s.cr .cw,.s.cr .ct{fill:#ffeab0}
+.s.cr.top .pl{fill:rgba(255,59,77,.12);stroke:#ff3b4d}
+.s.cr.top .cw,.s.cr.top .ct{fill:#ff9199}
+.s.cr .ct{font-family:'Jost',sans-serif;font-size:9.5px;font-weight:800}
+.bslot.win .s.cr .pl,.ch .s.cr .pl{opacity:.95}
+.crt{display:inline-flex;align-items:center;gap:6px;color:#ffeab0;
+  font-weight:800;letter-spacing:.02em}
+.crt.top{color:#ff9199}
+
+.legend b.s.cr{height:15px}
+.legend b.s.cr svg{width:15px;height:15px}
+
+/* 対戦カードの名前の下に @ID のボタン。2026-12-07 */
+.corner .idl{margin-top:7px;display:flex;justify-content:center}
+.corner .ntt{display:inline-flex;align-items:center;gap:4px;max-width:100%;
+  padding:3px 7px;border-radius:999px;text-decoration:none;
+  font-family:'Jost',sans-serif;font-size:10px;font-weight:700;color:var(--ink-dim);
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  overflow:hidden;white-space:nowrap}
+.corner .ntt svg{width:10px;height:10px;fill:currentColor;flex:none}
+.corner .ntt b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.corner .ntt:hover{color:#fff;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.34)}
+.corner .ntt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* 3人バトルの枠は3列なので、IDが途中で切れないように少し小さく */
+.mcard .corner .ntt{font-size:9px;padding:3px 5px;gap:3px}
+.mcard .corner .ntt svg{width:9px;height:9px}
+.bout.three .corner .ntt{font-size:9px;padding:3px 5px;gap:3px}
+.bout.three .corner .ntt svg{width:9px;height:9px}
+
+/* 対戦カードの顔写真（2026-12-07）。出場者チップ・山割りの行と同じ assets/avatars を使う */
+.corner .cfa{display:flex;justify-content:center;margin:9px 0 3px}
+.corner .avw{width:54px;height:54px}
+.corner .avw .mo{font-size:20px}
+.corner.lose .avw{filter:grayscale(1);opacity:.6}
+.corner.wd .avw{filter:grayscale(1);opacity:.5}
+.corner.win .avw{box-shadow:0 0 0 2px var(--gold), 0 0 14px rgba(245,160,32,.5)}
+.bout.three .corner .avw{width:46px;height:46px}
+.bout.three .corner .avw .mo{font-size:17px}
+@media(max-width:480px){.bout.three .corner .avw{width:42px;height:42px}}
+
+/* ── このページを配っていいかどうかの注意書き（2026-12-07 福本指示）── */
+.share{display:flex;align-items:flex-start;gap:11px;margin:16px 0 4px;padding:13px 15px;
+  border-radius:13px}
+.share .ic{font-size:16px;line-height:1.45;flex:none}
+.share b{display:block;font-size:13.5px;font-weight:800;line-height:1.6}
+.share .d{display:block;margin-top:4px;font-size:12.5px;line-height:1.8;opacity:.85}
+.share.no{color:#ffd0d0;background:rgba(220,70,70,.11);border:1px solid rgba(220,70,70,.38)}
+.share.no b{color:#ffe3e3}
+.share.ok{color:#b9f0d4;background:rgba(40,199,111,.1);border:1px solid rgba(40,199,111,.38)}
+.share.ok b{color:#d8ffec}
 .ag{display:inline-block;margin-left:.4em;padding:0 .4em;font-size:.72em;opacity:.8;border:1px solid currentColor;border-radius:4px;white-space:nowrap}
 </style>
 </head><body class="intro-on">
@@ -467,10 +626,10 @@ body.intro-on{overflow:hidden}
   <div class="stage">
     <div class="streak"></div>
     <div class="kicker">DCL Tournament</div>
-    <!-- ★大会名は仮。index.html と同じく3か所を直す -->
+    <!-- ★大会名は仮。index.html と同じく .word / .mark / fonts.load の3か所を直す -->
     <div class="word">CR<em>O</em>SS<span class="gh r" aria-hidden="true">CROSS</span><span class="gh b" aria-hidden="true">CROSS</span></div>
     <div class="bar"></div>
-    <div class="plate" id="plate"><b>1st</b> Edition</div>
+    <div class="plate">DCL事務所横断トーナメント</div>
     <div class="cry">一世一代の名誉を</div>
   </div>
   <div class="skip">Skip ›</div>
@@ -479,12 +638,14 @@ body.intro-on{overflow:hidden}
 
 <div class="brandbar"><img src="assets/dcl_logo_dark.png" alt="DeNA Creator Links" onerror="this.style.display='none'"></div>
 
+<div id="provisional"></div>
+
 <header class="hero">
   <div class="inner">
     <div class="eyebrow">DCL Tournament · Open</div>
     <div class="mark">CR<em>O</em>SS</div>
     <div class="jp">（仮称）DCL事務所横断トーナメント ／ 山割り</div>
-    <div class="tagline">🔥 1vs1、負けたら終わり。勝ち上がりを見届けてください。</div>
+    <div class="tagline">🔥 事務所の垣根を越えた一本勝負。決勝と3位決定戦は3回勝負。勝ち上がりを見届けてください。</div>
     <div class="metarow" id="metarow"></div>
   </div>
 </header>
@@ -492,26 +653,36 @@ body.intro-on{overflow:hidden}
 <div class="updated" id="updated"></div>
 
 <div id="championArea"></div>
+<div class="share ok"><span class="ic">✅</span>
+  <span><b>このページはリスナーさんに配れます</b>
+  <span class="d">そのままシェアしてもらって大丈夫です。</span></span></div>
 <div class="fight" id="fight"></div>
-<div class="card stepper" id="stepper"></div>
-<div id="bracketArea"></div>
 <div id="cardArea"></div>
+<div class="card stepper" id="stepper"></div>
+<div id="surviveArea"></div>
+<div id="bracketArea"></div>
 
 <div class="share">
   <button type="button" id="copyBtn">🔗 リンクをコピー</button>
   <a id="xBtn" href="#" target="_blank" rel="noopener">𝕏 でシェア</a>
 </div>
 
+<p class="wonote">出場者それぞれのご都合をおさえたうえで組んでいます。
+  ただ、<b>試合の日までに辞退が出た場合、対戦相手が変わることがあります。</b>
+  また、<b>やむを得ない事情でその夜に配信できない場合、その試合は不戦勝になることがあります。</b>
+  変更があればこのページでお知らせします。</p>
 <footer>DeNA Creator Links — DCL Tournament</footer>
 </div>
 
+<!-- 歴代優勝者の名簿。王冠はこのファイルから出します -->
+<script>document.write('<script src="assets/cup-champions.js?t='+Math.floor(Date.now()/60000)+'"><\/script>');</script>
 <script>document.write('<script src="assets/cup-data.js?t='+Math.floor(Date.now()/60000)+'"><\/script>');</script>
 <script>
 /* ══════════ サンプル表示（?demo=1）══════════
    UI確認用のダミー。本番データ(assets/cup-data.js)には一切触らない。 */
 const DEMO_DATA = {
-  status:"live", entryDeadline:"2027-01-10T23:59:00+09:00", announceDate:"1/12",
-  finalDate:"2027-01-24T22:00:00+09:00", nights:[], format:[], champion:"", runnerUp:"",
+  status:"live", hideSeeds:true, entryDeadline:"2027-01-10T23:59:00+09:00", announceDate:"1/12(火)",
+  finalDate:"2027-01-24T22:00:00+09:00", finalLabel:"1/24(日)", nights:[], format:[], champion:"", runnerUp:"",
   skeleton:[{name:"1回戦",n:4},{name:"準決勝",n:2},{name:"決勝",n:1}],
   entrants:[
     {seed:1,name:"ライバーA1",agency:"DCL"},{seed:2,name:"ライバーB1",agency:"事務所B"},
@@ -521,23 +692,24 @@ const DEMO_DATA = {
   ],
   rounds:[
     {name:"1回戦", date:"1/17(日)", matches:[
-      {id:"R1-1", at:"2027-01-17T22:00:00+09:00", a:{seed:1,name:"ライバーA1",agency:"DCL"},    b:{seed:8,name:"ライバーB2",agency:"事務所B"}, winner:"a"},
-      {id:"R1-2", at:"2027-01-17T22:00:00+09:00", a:{seed:4,name:"ライバーD1",agency:"事務所D"}, b:{seed:5,name:"ライバーC2",agency:"事務所C"}, winner:"b"},
-      {id:"R1-3", at:"2027-01-17T22:00:00+09:00", a:{seed:3,name:"ライバーC1",agency:"事務所C"}, b:{seed:6,name:"ライバーD2",agency:"事務所D"}, winner:""},
-      {id:"R1-4", at:"2027-01-17T22:00:00+09:00", a:{seed:2,name:"ライバーB1",agency:"事務所B"}, b:{seed:7,name:"ライバーA2",agency:"DCL"}, winner:""}]},
+      {id:"R1-1", at:"2027-01-17T22:00:00+09:00", a:{seed:1,name:"ライバーA1"}, b:{seed:8,name:"ライバーB2"}, winner:"a"},
+      {id:"R1-2", at:"2027-01-17T22:00:00+09:00", a:{seed:4,name:"ライバーD1"}, b:{seed:5,name:"ライバーC2"}, winner:"b"},
+      {id:"R1-3", at:"2027-01-17T22:00:00+09:00", a:{seed:3,name:"ライバーC1"}, b:{seed:6,name:"ライバーD2"}, winner:""},
+      {id:"R1-4", at:"2027-01-17T22:00:00+09:00", a:{seed:2,name:"ライバーB1"}, b:{seed:7,name:"ライバーA2"}, winner:""}]},
     {name:"準決勝", date:"1/21(木)", matches:[
-      {id:"SF-1", at:"2027-01-21T22:00:00+09:00", src:[0,1], a:{seed:1,name:"ライバーA1",agency:"DCL"}, b:{seed:5,name:"ライバーC2",agency:"事務所C"}, winner:""},
+      {id:"SF-1", at:"2027-01-21T22:00:00+09:00", src:[0,1], a:{seed:1,name:"ライバーA1"}, b:{seed:5,name:"ライバーC2"}, winner:""},
       {id:"SF-2", at:"2027-01-21T22:00:00+09:00", src:[2,3], a:null, b:null, winner:""}]},
     {name:"決勝", date:"1/24(日)", matches:[
       {id:"FINAL", at:"2027-01-24T22:00:00+09:00", src:[0,1], a:null, b:null, winner:""}]}]
 };
 const IS_DEMO = /[?&]demo=1/.test(location.search);
-const AG = p => (p && p.agency) ? `<small class="ag">${esc(p.agency)}</small>` : "";
 const DATA = IS_DEMO ? DEMO_DATA : window.CUP;
-const MD = iso => { const d = new Date(iso); return `${d.getMonth()+1}/${d.getDate()}(${"日月火水木金土"[d.getDay()]})`; };
-const FD = MD(DATA.finalDate);
-(function(){ const d = new Date(DATA.finalDate), el = document.getElementById("plate");
-  if (el) el.innerHTML = `<b>1st</b> Edition &nbsp;·&nbsp; Final <b>${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}</b>`; })();
+const IV = DATA.consecutive ? "連日開催（中日なし）" : `試合の間は${DATA.intervalNote || "中2日"}`;
+const IVS = DATA.consecutive ? "連日開催" : `間は${DATA.intervalNote || "中2日"}`;
+const SHOW_SEED = !DATA.hideSeeds;
+/* 事務所名。rounds の a/b には書かなくてよい（entrants の agency を名前で引く） */
+const AGM = {}; (DATA.entrants || []).forEach(e => { if (e.agency) AGM[e.name] = e.agency; });
+const AGOF = p => (p && (p.agency || AGM[p.name])) || "";   // 当月ダイヤの順位が見えてしまうので、既定では出さない
 if (IS_DEMO) {
   const b = document.createElement("div");
   b.className = "demobar";
@@ -549,12 +721,103 @@ if (IS_DEMO) {
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c =>
   ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+
+/* ── 名前の横のTikTokアイコン。タップでその人のTikTokへ飛びます ──
+   リンク先は entrants の user（TikTokのユーザー名）。
+   同じ表示名の人が実在するので、名前ではなく必ず user で合わせること。
+   user が無い人（？？？など）はアイコンを出しません。 */
+const TT = {};
+(DATA.entrants || []).forEach(e => { if (e && e.user) TT[e.name] = e.user; });
+const TTSVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.1v12.43a2.59 2.59 0 1 1-2.59-2.59c.18 0 .35.02.51.05V9.66a5.73 5.73 0 0 0-.51-.03 5.69 5.69 0 1 0 5.69 5.69V8.87a7.34 7.34 0 0 0 4.28 1.37V7.15a4.28 4.28 0 0 1-3.22-1.33z"/></svg>';
+/* ── 過去にこの大会で優勝した人の王冠（PRIDEの仕組みをそのまま使用）。名前の左の四角（シード番号の跡地）に出ます ──
+   entrants の crowns（優勝した回の配列）を見ています。空か未記入なら何も出しません。 */
+const CR = {};
+(DATA.entrants || []).forEach(e => {
+  if (!e) return;
+  /* 名簿(assets/cup-champions.js)との突き合わせ。
+     TikTokのユーザー名が分かる人はそれで、分からない人は名前で照合します。 */
+  const hit = (window.PRIDE_CHAMPIONS || []).filter(c =>
+    (c.user && e.user) ? (c.user === e.user) : (c.name === e.name));
+  const all = hit.concat(e.crowns || []);   /* データ側に直接書いた分も拾う */
+  if (all.length) CR[e.name] = all;
+});
+/* crowns は { ev:"第3回", div:"TOP" } の形。昔の書き方（文字列）も読めるようにしてあります。 */
+const crownDiv  = c => (typeof c === "string") ? (/TOP/i.test(c) ? "TOP" : "MIDDLE")
+                                              : ((c && c.div === "TOP") ? "TOP" : "MIDDLE");
+const crownText = c => (typeof c === "string") ? c
+                     : ((c && c.label) || (((c && c.ev) || "") + " " + crownDiv(c) + " 優勝").trim());
+const crownTip  = name => (CR[name] || []).map(crownText).join(" ／ ");
+/* 色は優勝した大会で決まります。赤で優勝していれば赤、黄色だけなら金。両方なら赤。 */
+const crownRank = name => (CR[name] || []).some(c => crownDiv(c) === "TOP") ? "top" : "mid";
+/* 王冠マークは絵文字ではなく描いています（絵文字だと端末ごとに形も色も変わるため）。
+   角を落とした板＋王冠。2回以上優勝していれば板が広がって回数が入ります。 */
+const crownSVG = n => {
+  const many = n > 1, w = many ? 29 : 20;
+  return '<svg viewBox="0 0 ' + w + ' 20" width="' + w + '" height="20" aria-hidden="true">' +
+    '<path class="pl" d="M3.2 .6H' + (w - .6) + 'V16.8L' + (w - 3.2) + ' 19.4H.6V3.2Z"/>' +
+    '<path class="cw" d="M5 13.3L4.1 5.7L7.4 8.1L10 4.3L12.6 8.1L15.9 5.7L15 13.3Z"/>' +
+    '<rect class="cw" x="4.8" y="14.4" width="10.4" height="1.5"/>' +
+    (many ? '<text class="ct" x="' + (w - 6.2) + '" y="13.9" text-anchor="middle">' + n + '</text>' : "") +
+    '</svg>';
+};
+const crownBox = name => {
+  const c = CR[name];
+  if (!c) return "";
+  return '<span class="s cr ' + crownRank(name) + '" title="' + esc(crownTip(name)) +
+    '">' + crownSVG(c.length) + '</span>';
+};
+const ttIcon = name => {
+  const u = TT[name];
+  if (!u) return "";
+  return '<a class="ttl" href="https://www.tiktok.com/@' + encodeURIComponent(u) +
+    '" target="_blank" rel="noopener noreferrer" title="TikTokをひらく" aria-label="' +
+    esc(name) + 'さんのTikTokをひらく" onclick="event.stopPropagation()">' + TTSVG + '</a>';
+};
+const ttPill = name => {
+  const u = TT[name];
+  if (!u) return "";
+  return '<div class="idl"><a class="ntt" href="https://www.tiktok.com/@' + encodeURIComponent(u) +
+    '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(name) +
+    'さんのTikTokをひらく" onclick="event.stopPropagation()">' + TTSVG + '<b>@' + esc(u) + '</b></a></div>';
+};
 const pad = n => String(n).padStart(2,"0");
+/* ── 顔写真。entrants の user を見て assets/avatars/ から出します ── */
+const avatar = name => {
+  const u = TT[name];
+  const mo = esc(String(name || "?").slice(0, 1));
+  const inner = u
+    ? '<img src="assets/avatars/' + esc(u) + '.webp" alt="" loading="lazy" decoding="async"'
+      + ' onerror="this.outerHTML=\'<span class=&quot;mo&quot;>' + mo + '</span>\'">'
+    : '<span class="mo">' + mo + '</span>';
+  return '<span class="avw">' + inner + '</span>';
+};
+const avatarEmpty = '<span class="avw empty"></span>';
+
 const HAS = !!(DATA.rounds && DATA.rounds.length);
 
+/* 1試合の出場者。3人バトルのときは c まで入る（winner は "a"/"b"/"c"） */
+const SLOTS    = ["a", "b", "c"];
+const partsOf  = m => SLOTS.map(k => m && m[k]).filter(Boolean);
+const winOf    = m => (m && m.winner) ? (m[m.winner] || null) : null;
+const losersOf = m => (m && m.winner)
+  ? SLOTS.filter(k => k !== m.winner).map(k => m[k]).filter(Boolean) : [];
+const isThree  = m => partsOf(m).length > 2;
+const CORNERS  = [["red", "Red corner"], ["blue", "Blue corner"], ["green", "Green corner"]];
+/* 2人なら従来どおり「赤 VS 青」。3人バトルなら3枠を横に並べる */
+const boutHTML = (m, dec, side) => isThree(m)
+  ? `<div class="bout three">${partsOf(m).map((pp, i) =>
+       side(pp, CORNERS[i][0], CORNERS[i][1], m.winner === SLOTS[i], dec)).join("")}</div>`
+  : `<div class="bout">
+      ${side(m.a, "red", "Red corner", m.winner === "a", dec)}
+      <div class="vsmid"><b>VS</b></div>
+      ${side(m.b, "blue", "Blue corner", m.winner === "b", dec)}
+    </div>`;
+
 /* 辞退による不戦勝は、見た目だけ「試合前」と同じに揃える */
-const wdDecided = m => !!(m && m.winner &&
-  ((m.winner === "a" ? m.b : m.a) || {}).withdrew);
+const wdDecided = m => {
+  const l = losersOf(m);
+  return !!(m && m.winner && l.length && l.every(p => p.withdrew));
+};
 
 /* 次の未消化試合 */
 let NX = null, NRD = null, NRI = -1;
@@ -571,9 +834,13 @@ if (HAS) {
 (function(){
   const area = $("championArea"); if (!area) return;
   const fin = HAS ? DATA.rounds[DATA.rounds.length-1].matches[0] : null;
-  const champ = DATA.champion || (fin && fin.winner ? (fin.winner === "a" ? fin.a : fin.b).name : "");
+  const champ = DATA.champion || ((winOf(fin) || {}).name || "");
   if (!champ) return;
-  const ru = DATA.runnerUp || (fin && fin.winner ? (fin.winner === "a" ? fin.b : fin.a).name : "");
+  const ru = DATA.runnerUp || ((losersOf(fin)[0] || {}).name || "");
+  /* 3位＝データに入っていればそれを、無ければ3位決定戦の勝者から拾う */
+  const t3m = HAS ? DATA.rounds[DATA.rounds.length-1].matches.find(m => /3位/.test(m.id || "")) : null;
+  const third = DATA.thirdPlaceWinner ||
+    ((winOf(t3m) || {}).name || "");
   const n = (DATA.entrants || []).length;
   area.innerHTML = `
     <section class="champ"><div class="inner">
@@ -588,18 +855,38 @@ if (HAS) {
       <div class="rt"><div class="lb2">Runner-up</div><div class="rn">${esc(ru)}</div></div>
       <div class="rnote">決勝進出</div>
     </section>` : ""}
-    <div class="champmeta">${n ? n + "名が参加 ／ " : ""}全${DATA.rounds.reduce((a, r) => a + r.matches.length, 0)}試合 ／ 決勝 ${FD} 22:00</div>`;
+    ${third ? `<section class="runner">
+      <div class="medal">🥉</div>
+      <div class="rt"><div class="lb2">3rd Place</div><div class="rn">${esc(third)}</div></div>
+      <div class="rnote">3位決定戦</div>
+    </section>` : ""}
+    <div class="champmeta">${n ? n + "名が参加 ／ " : ""}決勝 ${esc(DATA.finalLabel || "")} 22:00</div>`;
+})();
+
+/* ── 仮の山割りバナー（DATA.provisional がある間だけ出る） ── */
+(function(){
+  const p = DATA.provisional;
+  const box = $("provisional");
+  if (!p) { if (box) box.remove(); return; }
+  box.innerHTML = `<div class="prov">
+    <span class="pv-tag">仮</span>
+    <div class="pv-tx"><b>${esc(p.label || "仮の山割り")}です</b>${esc(p.note || "")}
+      ${p.until ? `<br>確定版は <u>${esc(p.until)}</u> に出します。` : ""}</div></div>`;
+  document.title = "【仮】" + document.title;
 })();
 
 /* ── hero meta ── */
 (function(){
   const b = [];
+  if (DATA.provisional) b.push('<span class="pill gold">⚠️ ' + ((DATA.provisional.label) || "仮") + '</span>');
   if (DATA.status === "live") b.push('<span class="pill hot"><span class="dot"></span>開催中</span>');
   else if (DATA.status === "done") b.push('<span class="pill gold">大会終了</span>');
   else b.push('<span class="pill hot">' + ((DATA.nights && DATA.nights[0]) || "") + ' 開幕</span>');
-  b.push(`<span class="pill gold">🏆 決勝 ${FD} 22:00</span>`);
+  b.push('<span class="pill gold">🏆 決勝 ' + (DATA.finalLabel || "") + ' 22:00</span>');
   b.push('<span class="pill">TikTok LIVE</span>');
-  b.push('<span class="pill">1vs1 勝ち抜き</span>');
+  b.push('<span class="pill">決勝・3位決定戦は3回勝負</span>');
+  b.push('<span class="pill">3位決定戦あり</span>');
+  b.push(`<span class="pill">${IVS}</span>`);
   $("metarow").innerHTML = b.join("");
 })();
 
@@ -618,9 +905,10 @@ if (HAS) {
 
   if (!HAS) {
     box.innerHTML = `<div class="teaser">
-      <div class="big">対戦カードは ${esc(DATA.announceDate)} 公開</div>
+      <div class="big">対戦カードは ${esc(DATA.announceDate || "")} 公開</div>
       <div class="sub">出場者が決まりしだい、ここに1回戦の全カードが出ます。<br>
-        決勝は <b style="color:#fff">${FD} 22:00</b>。試合はすべて22:00スタート、間隔は中2日です。</div></div>`;
+        決勝は <b style="color:#fff">${esc(DATA.finalLabel || "")} 22:00</b>。試合はすべて22:00スタート、<b style="color:#fff">${IV}</b>。<br>
+        試合は<b style="color:#fff">一本勝負</b>。<b style="color:#fff">決勝と3位決定戦だけ3回勝負</b>で、先に2回勝った方が勝ちです。</div></div>`;
     return;
   }
   if (NRI < 0) { box.remove(); return; }   // 優勝表示は championArea に一本化
@@ -629,39 +917,16 @@ if (HAS) {
   const ms = RD.matches;                        // このラウンドは全試合が同時刻スタート
   const at = (ms.find(m => m.at) || {}).at || null;
 
-  const side = (p, cls, corner, isWin, dec) => {
-    const nm = p ? esc(p.name) : "未定";
-    const sd = p && p.agency ? esc(p.agency) : "&nbsp;";
-    const st = dec ? (isWin ? "WIN 👑" : "LOSE") : "&nbsp;";
-    return `<div class="corner ${cls}${dec ? (isWin ? " win" : (p && p.withdrew ? " wd" : " lose")) : ""}">
-      <div class="cn">${corner}</div><div class="sd">${sd}</div>
-      <div class="nm">${nm}</div><div class="st">${st}</div></div>`;
-  };
-
-  const slides = ms.map(m => {
-    const dec = !!m.winner;
-    const stat = dec
-      ? `<span class="st d">勝者 ${esc(((m.winner === "a" ? m.a : m.b) || {}).name || "")}</span>`
-      : `<span class="st w">試合前</span>`;
-    return `<div class="fslide">
-      <div class="mid"><span class="id">${esc(m.id || "")}</span>${stat}</div>
-      <div class="bout">
-        ${side(m.a, "red", "Red corner", m.winner === "a", dec)}
-        <div class="vsmid"><b>VS</b></div>
-        ${side(m.b, "blue", "Blue corner", m.winner === "b", dec)}
-      </div></div>`;
-  }).join("");
-
   const left = ms.filter(m => !m.winner).length;
+  /* 対戦カードそのものは下の「対戦表」に一本化した（2026-12-07 福本指摘：同じものが2回出ていた）。
+     ここは「次がいつか」だけを見せる。 */
   box.innerHTML = `<div class="fh">
       <span class="lb">Next</span><span class="rnd">${esc(RD.name)}</span>
       <span class="when">${esc(RD.date || "")} 22:00〜</span></div>
     <div class="fmeta"><span class="n">${ms.length} matches</span>
       <span class="t">全${ms.length}試合が22:00に同時スタート${left && left < ms.length ? `（残り${left}試合）` : ""}</span></div>
     ${at ? CD : ""}
-    <div class="fcar" id="fcar">${slides}</div>
-    ${ms.length > 1 ? `<div class="fdots" id="fdots">${ms.map((_,i)=>`<i${i===0?' class="on"':""}></i>`).join("")}</div>
-      <div class="fswipe">Swipe</div><div style="height:12px"></div>` : `<div style="height:14px"></div>`}`;
+    <div style="height:14px"></div>`;
 
   if (at) {
     const t = new Date(at), cells = box.querySelectorAll(".cd b");
@@ -675,26 +940,6 @@ if (HAS) {
     })();
   }
 
-  const car = $("fcar"), dotsEl = $("fdots");
-  if (car && dotsEl) {
-    const dots = dotsEl.children, sl = car.children;
-    let raf = 0;
-    car.addEventListener("scroll", () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const mid = car.scrollLeft + car.clientWidth / 2;
-        let best = 0, bd = Infinity;
-        for (let i = 0; i < sl.length; i++) {
-          const c = sl[i], cm = c.offsetLeft + c.offsetWidth / 2, dd = Math.abs(cm - mid);
-          if (dd < bd) { bd = dd; best = i; }
-        }
-        for (let i = 0; i < dots.length; i++) dots[i].className = i === best ? "on" : "";
-      });
-    }, { passive:true });
-    // 未消化の最初の試合に合わせる
-    const fi = ms.findIndex(m => !m.winner);
-    if (fi > 0) requestAnimationFrame(() => sl[fi].scrollIntoView({ inline:"center", block:"nearest" }));
-  }
 })();
 
 /* ── ROUND STEPPER ── */
@@ -718,7 +963,7 @@ if (HAS) {
   if (!HAS) {
     if (!DATA.entrants || !DATA.entrants.length) {
       area.innerHTML = `<div class="sect"><span class="en">Entrants</span><h2>出場者</h2><span class="rule"></span></div>
-        <div class="card survive"><div class="hd"><b>${esc(DATA.announceDate)}</b><span>出場者発表</span></div>
+        <div class="card survive"><div class="hd"><b>${esc(DATA.announceDate || "")}</b><span>出場者発表</span></div>
         <div style="font-size:13px;color:var(--muted);line-height:1.8">決まりしだい、ここに全員のお名前が並びます。<br>
           参加できるのは先月のダイヤが75万以上の方です。</div></div>`;
       return;
@@ -726,21 +971,20 @@ if (HAS) {
     area.innerHTML = `<div class="sect"><span class="en">Entrants</span><h2>出場者</h2><span class="rule"></span></div>
       <div class="card survive"><div class="hd"><b>${DATA.entrants.length}</b><span>人が出場します</span></div>
       <div class="chips">${DATA.entrants.map(e =>
-        `<span class="ch"><span class="t">${esc(e.name)}</span>${AG(e)}</span>`).join("")}</div></div>`;
+        `<span class="ch">${avatar(e.name)}${crownBox(e.name) || (SHOW_SEED ? `<span class="s">${esc(e.seed != null ? e.seed : "")}</span>` : "")}<span class="t">${esc(e.name)}</span>${AGOF(e) ? `<small class="ag">${esc(AGOF(e))}</small>` : ""}${ttIcon(e.name)}</span>`).join("")}</div></div>`;
     return;
   }
   // 敗者を集める
   const out = new Set();
   for (const r of DATA.rounds) for (const m of r.matches) {
     if (!m.winner) continue;
-    const l = m.winner === "a" ? m.b : m.a;
-    if (l && l.name) out.add(l.name);
+    losersOf(m).forEach(l => { if (l.name) out.add(l.name); });
   }
   const all = (DATA.entrants && DATA.entrants.length) ? DATA.entrants : [];
   const alive = all.filter(e => !out.has(e.name));
   const dead  = all.filter(e =>  out.has(e.name));
   const chip = (e, cls) =>
-    `<span class="ch ${cls}"><span class="t">${esc(e.name)}</span>${AG(e)}</span>`;
+    `<span class="ch ${cls}">${avatar(e.name)}${crownBox(e.name) || (SHOW_SEED ? `<span class="s">${esc(e.seed != null ? e.seed : "")}</span>` : "")}<span class="t">${esc(e.name)}</span>${AGOF(e) ? `<small class="ag">${esc(AGOF(e))}</small>` : ""}${ttIcon(e.name)}</span>`;
   area.innerHTML = `<div class="sect"><span class="en">Survivors</span><h2>勝ち上がり</h2><span class="rule"></span></div>
     <div class="card survive">
       <div class="hd"><b>${alive.length}</b><span>人が残っています</span></div>
@@ -754,17 +998,19 @@ if (HAS) {
 (function(){
   const area = $("bracketArea");
   const bslot = (p, isWin, decided) => {
-    let cls = "bslot", seed = "–", name = "未定";
+    let cls = "bslot", seed = SHOW_SEED ? "–" : "", name = "未定";
     if (!p) cls += " tbd";
     else {
-      seed = "";
+      seed = (SHOW_SEED && p.seed != null) ? p.seed : "";
       name = esc(p.name);
-      if (p.bye) { cls += " bye"; name += "（不戦勝）"; }
+      if (p.bye) { cls += " bye"; name += "（シード）"; }
+      if (p.withdrew) name += "（欠場）";
     }
     if (decided) cls += isWin ? " win" : ((p && p.withdrew) ? " wd" : " lose");
     const crown = (decided && isWin) ? '<span class="k">👑</span>' : "";
-    return `<div class="${cls}"><span class="s">${esc(seed)}</span>
-      <span class="n">${name}</span>${crown}</div>`;
+    const sq = (p && crownBox(p.name)) || `<span class="s">${esc(seed)}</span>`;
+    return `<div class="${cls}">${p ? avatar(p.name) : avatarEmpty}${sq}
+      <span class="n">${name}</span>${p ? ttIcon(p.name) : ""}${crown}</div>`;
   };
   const cols = HAS
     ? DATA.rounds.map(r => ({ name:r.name, date:r.date || "", matches:r.matches }))
@@ -778,10 +1024,14 @@ if (HAS) {
       const dec = !!m.winner;
       const isNext = ci === NRI && !dec;
       const tag = isNext ? "NEXT" : (dec ? "DONE" : (m.id || ""));
-      return `<div class="bmatch${dec ? " done" : ""}${isNext ? " next" : ""}" data-c="${ci}">
+      const three = isThree(m);
+      const slots = three
+        ? partsOf(m).map((pp, i) => bslot(pp, m.winner === SLOTS[i], dec)).join("")
+        : bslot(m.a, m.winner === "a", dec) + bslot(m.b, m.winner === "b", dec);
+      return `<div class="bmatch${dec ? " done" : ""}${isNext ? " next" : ""}${three ? " three" : ""}" data-c="${ci}">
         ${tag ? `<span class="mtag">${esc(tag)}</span>` : ""}
-        ${bslot(m.a, m.winner === "a", dec)}
-        ${bslot(m.b, m.winner === "b", dec)}</div>`;
+        ${three ? `<span class="m3">3人バトル</span>` : ""}
+        ${slots}</div>`;
     }).join("");
     parts.push(`<div class="bcol${ci === NRI ? " now" : ""}${fin ? " fin" : ""}" data-col="${ci}">
       <div class="clab"><u>${String(ci+1).padStart(2,"0")}</u><b>${esc(c.name)}</b><i>${esc(c.date || "—")}</i></div>
@@ -791,7 +1041,7 @@ if (HAS) {
   const lm = cols[cols.length-1] && cols[cols.length-1].matches[0];
   const won = !!(DATA.champion || (lm && lm.winner));
   const champ = DATA.champion ? esc(DATA.champion)
-    : (lm && lm.winner ? esc((lm.winner === "a" ? lm.a : lm.b).name) : "未定");
+    : (winOf(lm) ? esc(winOf(lm).name) : "未定");
   parts.push('<div class="bgap"></div>');
   parts.push(`<div class="bfinal"><div class="bcrown${won ? " won" : ""}">
     <div class="c">🏆</div><div class="l">Champion</div><div class="v">${champ}</div></div></div>`);
@@ -805,6 +1055,12 @@ if (HAS) {
       <span><i class="r"></i>次の試合</span>
       <span><i class="b"></i>まだ未定</span>
       <span><i class="l"></i>線は勝った人の進む先</span>
+      ${(function(){
+        const ks = new Set(Object.keys(CR).map(crownRank));
+        const row = (k, t) => '<span><b class="s cr ' + k + '">' + crownSVG(1) + '</b>' + t + '</span>';
+        return (ks.has("top") ? row("top", "🔴TOPで優勝したことがある人") : "") +
+               (ks.has("mid") ? row("mid", "🟡MIDDLEで優勝したことがある人") : "");
+      })()}
     </div>
     `;
 
@@ -887,30 +1143,30 @@ if (HAS) {
   DATA.rounds.forEach((r, ri) => r.matches.forEach(m => all.push({ r, ri, m })));
 
   const side = (p, cls, corner, isWin, dec) => {
-    const nm = p ? esc(p.name) : "未定";
-    const sd = p && p.agency ? esc(p.agency) : "&nbsp;";
-    const st = dec ? (isWin ? "WIN 👑" : "LOSE") : "&nbsp;";
+    const nm = p ? esc(p.name) : "未定";   /* TikTokのアイコンは下の @ID ボタンに移した */
+    const sd = (p && CR[p.name]) ? `<span class="crt ${crownRank(p.name)}"><span class="s cr ${crownRank(p.name)}">${crownSVG(CR[p.name].length)}</span>${esc(crownTip(p.name))}</span>`
+      : (p && AGOF(p) ? esc(AGOF(p)) : "&nbsp;");
+    const st = dec ? (isWin ? "WIN 👑" : (p && p.withdrew ? "欠場" : "LOSE")) : "&nbsp;";
     const k  = dec ? (isWin ? " win" : (p && p.withdrew ? " wd" : " lose")) : "";
     return `<div class="corner ${cls}${k}">
-      <div class="cn">${corner}</div><div class="sd">${sd}</div>
-      <div class="nm">${nm}</div><div class="st">${st}</div></div>`;
+      <div class="cn">${corner}</div>
+      <div class="cfa">${p ? avatar(p.name) : avatarEmpty}</div>
+      <div class="sd">${sd}</div>
+      <div class="nm">${nm}</div>${p ? ttPill(p.name) : ""}<div class="st">${st}</div></div>`;
   };
 
-  const cards = all.map(({ r, m }, i) => {
+  const cards = all.map(({ r, ri, m }, i) => {
     const dec = !!m.winner;
-    const isNext = NX && m === NX;
+    /* 同じ夜に同時スタートなので、次のラウンドの未消化カードは全部「次の試合」 */
+    const isNext = ri === NRI && !dec;
     const rs = dec
-      ? `勝者　${esc(((m.winner === "a" ? m.a : m.b) || {}).name || "")}`
-      : (isNext ? "次の試合" : "試合前");
+      ? `勝者　${esc((winOf(m) || {}).name || "")}${wdDecided(m) ? "（不戦勝）" : ""}`
+      : (isNext ? (isThree(m) ? "次の試合（3人バトル）" : "次の試合") : (isThree(m) ? "3人バトル・試合前" : "試合前"));
     return `<div class="mcard${dec ? " done" : ""}${isNext ? " next" : ""}" data-i="${i}">
       <div class="mh"><span class="rn">${esc(r.name)}</span>
         <span class="id">${esc(m.id || "")}</span>
         <span class="when">${esc(r.date || "")} 22:00〜</span></div>
-      <div class="bout">
-        ${side(m.a, "red", "Red corner", m.winner === "a", dec)}
-        <div class="vsmid"><b>VS</b></div>
-        ${side(m.b, "blue", "Blue corner", m.winner === "b", dec)}
-      </div>
+      ${boutHTML(m, dec, side)}
       <div class="rslt">${rs}</div></div>`;
   }).join("");
 
@@ -918,12 +1174,10 @@ if (HAS) {
   const out = new Set();
   DATA.rounds.forEach(r => r.matches.forEach(m => {
     if (!m.winner) return;
-    const l = m.winner === "a" ? m.b : m.a;
-    if (l && l.name) out.add(l.name);
+    losersOf(m).forEach(l => { if (l.name) out.add(l.name); });
   }));
   const picks = (DATA.entrants || []).map(e => {
-    const idx = all.findIndex(({ m }) =>
-      (m.a && m.a.name === e.name) || (m.b && m.b.name === e.name));
+    const idx = all.findIndex(({ m }) => partsOf(m).some(pp => pp.name === e.name));
     if (idx < 0) return "";
     return `<button type="button" class="pick${out.has(e.name) ? " out" : ""}" data-go="${idx}">
       <span>${esc(e.name)}</span></button>`;
