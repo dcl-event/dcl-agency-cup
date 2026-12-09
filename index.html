@@ -899,7 +899,7 @@ body.intro-on{overflow:hidden}
       <li><b>配分を考えて使ってください</b><span class="d">勝ち進むほど試合が増えます。全員おなじ条件です。</span></li>
     </ul></div>
     <div class="rsec"><div class="rh">出場と日程</div><ul>
-      <li><b>先月のダイヤが75万以上の方が対象です</b><span class="d">各事務所からエントリーします。出られるかどうかは所属事務所の担当にお伝えください。</span></li>
+      <li><b>先月のダイヤが50万以上の方が目安です</b><span class="d">各事務所からエントリーします。出られるかどうかは所属事務所の担当にお伝えください。</span></li>
       <li><b>1回戦は必ず別の事務所の方と当たります</b><span class="d">強い方同士が早く当たらないように組んでいます。シードはなく、全員1回戦から戦います。</span></li>
       <li><b>日程の個別調整はできません</b><span class="d">日程は下の「今回の日程」のとおりです。出場者それぞれのご都合をおさえたうえで組んでいます。</span></li>
       <li><b>その夜に配信できない場合は不戦敗になります</b><span class="d">やむを得ない事情のときは、できるだけ早くマネージャーにご連絡ください。</span></li>
@@ -1086,7 +1086,7 @@ function countdownInto(root, target){
   area.innerHTML = `<div class="entrybar"><div class="eb">
     <span class="kick">🔥 Entry ・ 締切</span>
     <div class="when"><b>${md} 23:59</b><span>まで</span></div>
-    <div class="lead">参加できるのは<b>先月のダイヤが75万以上</b>の方です。<br>出られるかどうかを<b>所属事務所の担当</b>にお伝えください。<br>
+    <div class="lead">参加できるのは<b>先月のダイヤが50万以上（目安）</b>の方です。<br>出られるかどうかを<b>所属事務所の担当</b>にお伝えください。<br>
       締切後、<b>${esc(DATA.announceDate)}に対戦相手と使う日程</b>をお知らせします。</div>
     ${CDCELLS}</div></div>`;
   countdownInto(area, dl);
@@ -1250,7 +1250,7 @@ function countdownInto(root, target){
       `<div class="card nextup">
          <div class="lb">Entry</div>
          <div class="big">出場者は ${esc(DATA.announceDate || "")} 発表</div>
-         <div class="sub">エントリー締切は${MD(DATA.entryDeadline)}。参加できるのは<strong>先月のダイヤが75万以上</strong>の方です。<br>
+         <div class="sub">エントリー締切は${MD(DATA.entryDeadline)}。参加できるのは<strong>先月のダイヤが50万以上（目安）</strong>の方です。<br>
            勝ち上がった場合に備えて、<b>${esc((DATA.nights||[])[0]||"")}〜${esc(DATA.finalLabel||"")} の夜</b>を空けておける方のみご参加ください。</div>
        </div>`;
     return;
