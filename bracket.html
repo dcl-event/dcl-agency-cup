@@ -7,7 +7,7 @@
 <link rel="icon" href="assets/dcl_mark.png">
 <link rel="apple-touch-icon" href="assets/dcl_mark.png">
 <meta property="og:title" content="（仮称）DCL事務所横断トーナメント ／ 山割り">
-<meta property="og:description" content="1vs1、負けたら終わり。勝ち上がりを見届けてください。決勝は9/30(水) 22:00。">
+<meta property="og:description" content="1vs1、負けたら終わり。勝ち上がりを見届けてください。事務所の垣根を越えた1vs1の勝ち抜き戦。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Jost:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Serif+JP:wght@900&display=swap" rel="stylesheet">
@@ -465,9 +465,10 @@ body.intro-on{overflow:hidden}
   <div class="stage">
     <div class="streak"></div>
     <div class="kicker">DCL Tournament</div>
-    <div class="word">PR<em>I</em>DE<span class="gh r" aria-hidden="true">PRIDE</span><span class="gh b" aria-hidden="true">PRIDE</span></div>
+    <!-- ★大会名は仮。index.html と同じく3か所を直す -->
+    <div class="word">CR<em>O</em>SS<span class="gh r" aria-hidden="true">CROSS</span><span class="gh b" aria-hidden="true">CROSS</span></div>
     <div class="bar"></div>
-    <div class="plate"><b>2nd</b> Edition &nbsp;·&nbsp; Final <b>09.30</b></div>
+    <div class="plate" id="plate"><b>1st</b> Edition</div>
     <div class="cry">一世一代の名誉を</div>
   </div>
   <div class="skip">Skip ›</div>
@@ -479,8 +480,8 @@ body.intro-on{overflow:hidden}
 <header class="hero">
   <div class="inner">
     <div class="eyebrow">DCL Tournament · Open</div>
-    <div class="mark">PR<em>I</em>DE</div>
-    <div class="jp">第2回 DCLトーナメント ／ 山割り</div>
+    <div class="mark">CR<em>O</em>SS</div>
+    <div class="jp">（仮称）DCL事務所横断トーナメント ／ 山割り</div>
     <div class="tagline">🔥 1vs1、負けたら終わり。勝ち上がりを見届けてください。</div>
     <div class="metarow" id="metarow"></div>
   </div>
@@ -499,7 +500,7 @@ body.intro-on{overflow:hidden}
   <a id="xBtn" href="#" target="_blank" rel="noopener">𝕏 でシェア</a>
 </div>
 
-<footer>DeNA Creator Links — DCL Tournament PRIDE</footer>
+<footer>DeNA Creator Links — DCL Tournament</footer>
 </div>
 
 <script>document.write('<script src="assets/cup-data.js?t='+Math.floor(Date.now()/60000)+'"><\/script>');</script>
@@ -531,6 +532,10 @@ const DEMO_DATA = {
 const IS_DEMO = /[?&]demo=1/.test(location.search);
 const AG = p => (p && p.agency) ? `<small class="ag">${esc(p.agency)}</small>` : "";
 const DATA = IS_DEMO ? DEMO_DATA : window.CUP;
+const MD = iso => { const d = new Date(iso); return `${d.getMonth()+1}/${d.getDate()}(${"日月火水木金土"[d.getDay()]})`; };
+const FD = MD(DATA.finalDate);
+(function(){ const d = new Date(DATA.finalDate), el = document.getElementById("plate");
+  if (el) el.innerHTML = `<b>1st</b> Edition &nbsp;·&nbsp; Final <b>${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}</b>`; })();
 if (IS_DEMO) {
   const b = document.createElement("div");
   b.className = "demobar";
@@ -581,7 +586,7 @@ if (HAS) {
       <div class="rt"><div class="lb2">Runner-up</div><div class="rn">${esc(ru)}</div></div>
       <div class="rnote">決勝進出</div>
     </section>` : ""}
-    <div class="champmeta">${n ? n + "名が参加 ／ " : ""}全10試合 ／ 決勝 9/30(水) 22:00</div>`;
+    <div class="champmeta">${n ? n + "名が参加 ／ " : ""}全${DATA.rounds.reduce((a, r) => a + r.matches.length, 0)}試合 ／ 決勝 ${FD} 22:00</div>`;
 })();
 
 /* ── hero meta ── */
@@ -590,7 +595,7 @@ if (HAS) {
   if (DATA.status === "live") b.push('<span class="pill hot"><span class="dot"></span>開催中</span>');
   else if (DATA.status === "done") b.push('<span class="pill gold">大会終了</span>');
   else b.push('<span class="pill hot">' + ((DATA.nights && DATA.nights[0]) || "") + ' 開幕</span>');
-  b.push('<span class="pill gold">🏆 決勝 9/30(水) 22:00</span>');
+  b.push(`<span class="pill gold">🏆 決勝 ${FD} 22:00</span>`);
   b.push('<span class="pill">TikTok LIVE</span>');
   b.push('<span class="pill">1vs1 勝ち抜き</span>');
   $("metarow").innerHTML = b.join("");
@@ -611,9 +616,9 @@ if (HAS) {
 
   if (!HAS) {
     box.innerHTML = `<div class="teaser">
-      <div class="big">対戦カードは 9/14 公開</div>
+      <div class="big">対戦カードは ${esc(DATA.announceDate)} 公開</div>
       <div class="sub">出場者が決まりしだい、ここに1回戦の全カードが出ます。<br>
-        決勝は <b style="color:#fff">9/30(水) 22:00</b>。試合はすべて22:00スタート、間隔は中2日です。</div></div>`;
+        決勝は <b style="color:#fff">${FD} 22:00</b>。試合はすべて22:00スタート、間隔は中2日です。</div></div>`;
     return;
   }
   if (NRI < 0) { box.remove(); return; }   // 優勝表示は championArea に一本化
@@ -623,8 +628,8 @@ if (HAS) {
   const at = (ms.find(m => m.at) || {}).at || null;
 
   const side = (p, cls, corner, isWin, dec) => {
-    const nm = p ? esc(p.name) + AG(p) : "未定";
-    const sd = p && p.seed != null ? `SEED ${p.seed}` : "&nbsp;";
+    const nm = p ? esc(p.name) : "未定";
+    const sd = p && p.agency ? esc(p.agency) : "&nbsp;";
     const st = dec ? (isWin ? "WIN 👑" : "LOSE") : "&nbsp;";
     return `<div class="corner ${cls}${dec ? (isWin ? " win" : (p && p.withdrew ? " wd" : " lose")) : ""}">
       <div class="cn">${corner}</div><div class="sd">${sd}</div>
@@ -711,15 +716,15 @@ if (HAS) {
   if (!HAS) {
     if (!DATA.entrants || !DATA.entrants.length) {
       area.innerHTML = `<div class="sect"><span class="en">Entrants</span><h2>出場者</h2><span class="rule"></span></div>
-        <div class="card survive"><div class="hd"><b>9/16</b><span>出場者発表</span></div>
+        <div class="card survive"><div class="hd"><b>${esc(DATA.announceDate)}</b><span>出場者発表</span></div>
         <div style="font-size:13px;color:var(--muted);line-height:1.8">決まりしだい、ここに全員のお名前が並びます。<br>
-          出場者は招待制で選ばれています。</div></div>`;
+          参加できるのは先月のダイヤが75万以上の方です。</div></div>`;
       return;
     }
     area.innerHTML = `<div class="sect"><span class="en">Entrants</span><h2>出場者</h2><span class="rule"></span></div>
       <div class="card survive"><div class="hd"><b>${DATA.entrants.length}</b><span>人が出場します</span></div>
       <div class="chips">${DATA.entrants.map(e =>
-        `<span class="ch"><span class="s">${esc(e.seed != null ? e.seed : "")}</span><span class="t">${esc(e.name)}</span>${AG(e)}</span>`).join("")}</div></div>`;
+        `<span class="ch"><span class="t">${esc(e.name)}</span>${AG(e)}</span>`).join("")}</div></div>`;
     return;
   }
   // 敗者を集める
@@ -733,7 +738,7 @@ if (HAS) {
   const alive = all.filter(e => !out.has(e.name));
   const dead  = all.filter(e =>  out.has(e.name));
   const chip = (e, cls) =>
-    `<span class="ch ${cls}"><span class="s">${esc(e.seed != null ? e.seed : "")}</span><span class="t">${esc(e.name)}</span>${AG(e)}</span>`;
+    `<span class="ch ${cls}"><span class="t">${esc(e.name)}</span>${AG(e)}</span>`;
   area.innerHTML = `<div class="sect"><span class="en">Survivors</span><h2>勝ち上がり</h2><span class="rule"></span></div>
     <div class="card survive">
       <div class="hd"><b>${alive.length}</b><span>人が残っています</span></div>
@@ -750,9 +755,9 @@ if (HAS) {
     let cls = "bslot", seed = "–", name = "未定";
     if (!p) cls += " tbd";
     else {
-      seed = p.seed != null ? p.seed : "–";
+      seed = "";
       name = esc(p.name);
-      if (p.bye) { cls += " bye"; name += "（シード）"; }
+      if (p.bye) { cls += " bye"; name += "（不戦勝）"; }
     }
     if (decided) cls += isWin ? " win" : ((p && p.withdrew) ? " wd" : " lose");
     const crown = (decided && isWin) ? '<span class="k">👑</span>' : "";
@@ -880,8 +885,8 @@ if (HAS) {
   DATA.rounds.forEach((r, ri) => r.matches.forEach(m => all.push({ r, ri, m })));
 
   const side = (p, cls, corner, isWin, dec) => {
-    const nm = p ? esc(p.name) + AG(p) : "未定";
-    const sd = p && p.seed != null ? `SEED ${p.seed}` : "&nbsp;";
+    const nm = p ? esc(p.name) : "未定";
+    const sd = p && p.agency ? esc(p.agency) : "&nbsp;";
     const st = dec ? (isWin ? "WIN 👑" : "LOSE") : "&nbsp;";
     const k  = dec ? (isWin ? " win" : (p && p.withdrew ? " wd" : " lose")) : "";
     return `<div class="corner ${cls}${k}">
@@ -966,7 +971,7 @@ if (HAS) {
   // Anton が来てから走らせる（代替フォント表示中にスラムが終わるのを防ぐ）
   const go = () => { el.classList.add("go"); setTimeout(close, 3000); };
   const fontReady = (document.fonts && document.fonts.load)
-    ? document.fonts.load('400 100px Anton', 'PRIDE').catch(() => {})
+    ? document.fonts.load('400 100px Anton', 'CROSS').catch(() => {})
     : Promise.resolve();
   Promise.race([fontReady, new Promise(r => setTimeout(r, 1400))]).then(() => requestAnimationFrame(go));
   let closed = false;

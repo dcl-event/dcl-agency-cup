@@ -357,10 +357,11 @@ body.intro-on{overflow:hidden}
   <div class="stage">
     <div class="streak"></div>
     <div class="kicker">DCL Tournament</div>
-    <div class="word">PR<em>I</em>DE<span class="gh r" aria-hidden="true">PRIDE</span><span class="gh b" aria-hidden="true">PRIDE</span></div>
+    <!-- ★大会名は仮。決まったらここと .mark と fonts.load の3か所を直す -->
+    <div class="word">CR<em>O</em>SS<span class="gh r" aria-hidden="true">CROSS</span><span class="gh b" aria-hidden="true">CROSS</span></div>
     <div class="bar"></div>
-    <div class="plate"><b>2nd</b> Edition &nbsp;·&nbsp; Final <b>09.30</b></div>
-    <div class="cry">一世一代の名誉を</div>
+    <div class="plate" id="plate"><b>1st</b> Edition</div>
+    <div class="cry">事務所の看板を背負って</div>
   </div>
   <div class="skip">Skip ›</div>
 </div>
@@ -371,9 +372,9 @@ body.intro-on{overflow:hidden}
 <header class="hero">
   <div class="inner">
     <div class="eyebrow">DCL Tournament · Open</div>
-    <div class="mark">PR<em>I</em>DE</div>
-    <div class="jp">第2回 DCLトーナメント</div>
-    <div class="tagline">🔥 一世一代の名誉を。2代目の王者を決める。</div>
+    <div class="mark">CR<em>O</em>SS</div>
+    <div class="jp">（仮称）DCL事務所横断トーナメント</div>
+    <div class="tagline">🔥 事務所の垣根を越えて、いちばん強いライバーを決める。</div>
     <div class="metarow" id="metarow"></div>
   </div>
 </header>
@@ -390,8 +391,9 @@ body.intro-on{overflow:hidden}
     <div class="rsec"><div class="rh">形式</div><ul>
       <li><b>1vs1の完全勝ち抜き制。</b>負けたらそこで終了</li>
       <li>勝敗は<b>バトルスコアが高い方</b>が勝ち</li>
-      <li><b>招待制</b>。今回ご案内した方が参加対象です</li>
-      <li>何回戦やるかは<b>エントリー人数で決まる</b>（決勝は9/30固定）</li>
+      <li>参加できるのは<b>先月のダイヤが75万以上</b>の方です（各事務所からエントリー）</li>
+      <li><b>1回戦は必ず別の事務所の方</b>と当たります</li>
+      <li>何回戦やるかは<b>エントリー人数で決まる</b>（決勝の日だけ固定）</li>
     </ul></div>
     <div class="rsec"><div class="rh">アイテム</div><ul>
       <li><b>グローブは1試合2個まで</b></li>
@@ -420,39 +422,16 @@ body.intro-on{overflow:hidden}
   <div class="card prize p2">
     <div class="ico">🥈</div><div class="r">Runner-up</div>
     <div class="t">準優勝</div>
-    <div class="d">トロフィー。第1回は優勝の1つだけでした</div>
+    <div class="d">トロフィー</div>
   </div>
 </div>
 
 <div id="bracketArea"></div>
 <div id="entrantArea"></div>
 
-<div class="sect"><span class="en">1st Edition</span><h2>第1回の記録（5/21–5/30）</h2><span class="rule"></span></div>
-<div class="card legacy">
-  <div class="stats">
-    <div class="st"><b>10<small style="font-size:14px">人</small></b><span>前の月の同じ時期を<br>上回った</span></div>
-    <div class="st"><b>5<small style="font-size:14px">人</small></b><span>そのうち<br>4倍以上に伸びた</span></div>
-    <div class="st"><b>7<small style="font-size:14px">倍</small></b><span>いちばん伸びた人の<br>伸び幅（超）</span></div>
-  </div>
-  <p>初代王者は、その<b>翌月にA帯へ上がりました</b>。<br>
-  あれだけ動いたのは、<b>「負けたら終わり」の1vs1</b>がリスナーさんの本気を引き出したからです。<br>
-  中2日の作戦会議で枠の空気が変わり、<b>ここでバトルの面白さに気づいた方が何人も出ました</b>。</p>
-</div>
-
-<div class="card apology">
-  <div class="ah">日程についてのお詫び</div>
-  <p>1回戦は当初 <b>9/21(月)</b> を予定していましたが、この日はご参加が難しい方が3名いらっしゃったため、
-     <b>9/20(日)</b> に変更いたしました。</p>
-  <p>直前でのご案内となってしまい、申し訳ありません。
-     リスナーさんへのお声がけは、本日からお願いできますと助かります。</p>
-  <p>準々決勝以降は <b>9/24(木)・9/27(日)・9/30(水)</b>。
-     それぞれ中3日・中2日・中2日の間隔があります。
-     ご不明な点があれば、いつでもご連絡ください。</p>
-</div>
-
 <p class="note" id="note"></p>
 
-<footer>DeNA Creator Links — DCL Tournament PRIDE</footer>
+<footer>DeNA Creator Links — DCL Tournament</footer>
 </div>
 <div id="stickyArea"></div>
 
@@ -460,6 +439,10 @@ body.intro-on{overflow:hidden}
 <script>
 const AG = p => (p && p.agency) ? `<small class="ag">${esc(p.agency)}</small>` : "";
 const DATA = window.CUP;
+const MD = iso => { const d = new Date(iso); return `${d.getMonth()+1}/${d.getDate()}(${"日月火水木金土"[d.getDay()]})`; };
+const FD = MD(DATA.finalDate), ED = MD(DATA.entryDeadline);
+(function(){ const d = new Date(DATA.finalDate), el = document.getElementById("plate");
+  if (el) el.innerHTML = `<b>1st</b> Edition &nbsp;·&nbsp; Final <b>${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}</b>`; })();
 
 /* ---------- helpers ---------- */
 const $ = id => document.getElementById(id);
@@ -475,7 +458,7 @@ const HAS = !!(DATA.rounds && DATA.rounds.length);
           || ["","" ];
   const bits = [];
   bits.push(`<span class="pill ${S[1]}">${DATA.status==="live"?'<span class="dot"></span>':""}${esc(S[0])}</span>`);
-  bits.push(`<span class="pill gold">🏆 決勝 9/30(水) 22:00</span>`);
+  bits.push(`<span class="pill gold">🏆 決勝 ${FD} 22:00</span>`);
   bits.push(`<span class="pill">TikTok LIVE</span>`);
   bits.push(`<span class="pill">1vs1 勝ち抜き</span>`);
   $("metarow").innerHTML = bits.join("");
@@ -489,7 +472,7 @@ const HAS = !!(DATA.rounds && DATA.rounds.length);
     `最終更新: ${jst.getFullYear()}-${pad(jst.getMonth()+1)}-${pad(jst.getDate())} ${pad(jst.getHours())}:${pad(jst.getMinutes())} JST`;
   $("note").innerHTML =
     "主催：DeNA Creator Links ／ （仮称）DCL事務所横断トーナメント。<br>" +
-    "第1回の数値は前月同期間比。試合日はすべて22:00スタート、間隔は中2日です。" +
+    "試合日はすべて22:00スタート、間隔は中2日です。" +
     "日程の変更・不戦敗の扱いはルール欄をご確認ください。";
 })();
 
@@ -521,7 +504,7 @@ function countdownInto(root, target){
   area.innerHTML = `<div class="entrybar"><div class="eb">
     <span class="kick">🔥 Entry ・ 締切</span>
     <div class="when"><b>${md} 23:59</b><span>まで</span></div>
-    <div class="lead">この大会は<b>招待制</b>です。<b>今回ご案内した方が参加対象</b>になります。<br>出られるかどうかを<b>担当まで返信</b>してください。<br>
+    <div class="lead">参加できるのは<b>先月のダイヤが75万以上</b>の方です。<br>出られるかどうかを<b>所属事務所の担当</b>にお伝えください。<br>
       締切後、<b>${esc(DATA.announceDate)}に対戦相手と使う日程</b>をお知らせします。</div>
     ${CDCELLS}</div></div>`;
   countdownInto(area, dl);
@@ -546,7 +529,7 @@ function countdownInto(root, target){
   const box = $("nextup");
   if (DATA.status === "entry") {
     box.innerHTML = `<div class="lb">Tournament</div>
-      <div class="big">決勝は 9/30(水) 22:00</div>
+      <div class="big">決勝は ${FD} 22:00</div>
       <div class="sub">試合はすべて22:00スタート、間隔は中2日。<br>
         何回戦やるかはエントリー人数で決まります（決勝の日だけ固定）。</div>`;
     return;
@@ -588,10 +571,10 @@ function countdownInto(root, target){
       `<tr><td>${esc(f.n)}</td><td>${esc(f.br)}</td><td>${esc(f.bye)}</td><td class="nights">${esc(f.nights)}</td></tr>`).join("");
     html += head("Format", "人数で形が決まります") +
       `<div class="card fmt"><table class="fmt-t">
-        <thead><tr><th>エントリー</th><th>ブラケット</th><th>BYE</th><th>使う夜（22:00〜）</th></tr></thead>
+        <thead><tr><th>エントリー</th><th>ブラケット</th><th>不戦勝（抽選）</th><th>使う夜（22:00〜）</th></tr></thead>
         <tbody>${rows}</tbody></table></div>
-      <p class="brnote">決勝の <b>9/30(水)</b> から中2日で遡って、必要な夜だけ使います。
-        エントリー締切（9/13）で人数が出たら、この表に当てはめて確定させます。</p>`;
+      <p class="brnote">決勝の <b>${FD}</b> から遡って、必要な夜だけ使います。
+        エントリー締切（${ED}）で人数が出たら、この表に当てはめて確定させます。</p>`;
   }
   area.innerHTML = html;
 })();
@@ -604,14 +587,14 @@ function countdownInto(root, target){
     area.innerHTML = head +
       `<div class="card nextup">
          <div class="lb">Entry</div>
-         <div class="big">出場者は 9/16 発表</div>
-         <div class="sub">エントリー締切は9/13(日)。<strong>招待をお送りした方が参加対象</strong>です。<br>
-           シードは「8月の獲得ダイヤ」と「9月の獲得ダイヤ」の高い方で並べます。</div>
+         <div class="big">出場者は ${esc(DATA.announceDate)} 発表</div>
+         <div class="sub">エントリー締切は${ED}。参加できるのは<strong>先月のダイヤが75万以上</strong>の方です。<br>
+           シードはありません。全員1回戦から戦います。強い方同士が早く当たらないように組み、1回戦は必ず別の事務所の方と当たります。</div>
        </div>`;
     return;
   }
-  const li = DATA.entrants.map((e, i) =>
-    `<li${i < 3 ? ' class="top3"' : ""}><span class="n">${esc(e.seed != null ? e.seed : i+1)}</span>
+  const li = DATA.entrants.slice().sort((a, b) => String(a.agency).localeCompare(String(b.agency), "ja")).map((e, i) =>
+    `<li><span class="n">${i+1}</span>
       <span class="nm">${esc(e.name)}</span>${AG(e)}${e.badge ? `<span class="bd">${esc(e.badge)}</span>` : ""}</li>`).join("");
   area.innerHTML = head + `<ul class="elist">${li}</ul>`;
 })();
@@ -628,7 +611,7 @@ function countdownInto(root, target){
   // Anton が来てから走らせる（代替フォント表示中にスラムが終わるのを防ぐ）
   const go = () => { el.classList.add("go"); setTimeout(close, 3000); };
   const fontReady = (document.fonts && document.fonts.load)
-    ? document.fonts.load('400 100px Anton', 'PRIDE').catch(() => {})
+    ? document.fonts.load('400 100px Anton', 'CROSS').catch(() => {})
     : Promise.resolve();
   Promise.race([fontReady, new Promise(r => setTimeout(r, 1400))]).then(() => requestAnimationFrame(go));
   let closed = false;
