@@ -1,4 +1,4 @@
-# UNITE 事務所合同トーナメント
+# UNITE supported by DCL
 
 - 企画の大枠：`PLAN.md`
 - ライバー向けページ：`index.html` ／ リスナー向け山割り：`bracket.html`（`?demo=1` でダミー表示）

@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>🏆UNITE 事務所合同トーナメント</title>
+<title>🏆UNITE supported by DCL</title>
 <link rel="icon" href="assets/dcl_mark.png">
 <link rel="apple-touch-icon" href="assets/dcl_mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -68,6 +68,7 @@ header.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
   letter-spacing:.02em;margin:8px 0 2px;color:#fff;
   text-shadow:0 0 32px rgba(232,80,122,.45), 0 2px 0 rgba(0,0,0,.5)}
 .hero .mark em{font-style:normal;color:var(--blood)}
+.hero .sup{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--ink-dim);opacity:.8;margin-top:2px}
 .hero .jp{font-weight:800;font-size:15px;letter-spacing:.02em;color:var(--ink-dim);margin-top:6px}
 .hero .tagline{font-family:'Noto Sans JP',sans-serif;font-weight:700;font-size:13px;
   color:var(--gold-lt);margin-top:10px;letter-spacing:.02em}
@@ -833,7 +834,7 @@ body.intro-on{overflow:hidden}
     <!-- ★大会名は仮。決まったら .word / .mark / fonts.load の3か所を直す -->
     <div class="word">UN<em>I</em>TE<span class="gh r" aria-hidden="true">UNITE</span><span class="gh b" aria-hidden="true">UNITE</span></div>
     <div class="bar"></div>
-    <div class="plate" id="plate">事務所合同トーナメント</div>
+    <div class="plate" id="plate">supported by DCL</div>
     <div class="cry">事務所の看板を背負って</div>
   </div>
   <div class="skip">Skip ›</div>
@@ -845,8 +846,8 @@ body.intro-on{overflow:hidden}
 <header class="hero">
   <div class="inner">
     <div class="eyebrow">Agency Tournament · Open</div>
-    <div class="mark">UN<em>I</em>TE</div>
-    <div class="jp">UNITE 事務所合同トーナメント</div>
+    <div class="mark">UN<em>I</em>TE</div><div class="sup">supported by DCL</div>
+    <div class="jp">UNITE supported by DCL</div>
     <div class="tagline">🔥 事務所の垣根を越えて、いちばん強いライバーを決める。</div>
     <div class="metarow" id="metarow"></div>
   </div>
@@ -953,7 +954,7 @@ body.intro-on{overflow:hidden}
 
 <p class="note" id="note"></p>
 
-<footer>UNITE — supported by DeNA Creator Links</footer>
+<footer>UNITE supported by DCL ／ 主催：DeNA Creator Links</footer>
 </div>
 <div id="stickyArea"></div>
 
@@ -1053,7 +1054,7 @@ const HAS = !!(DATA.rounds && DATA.rounds.length);
   $("updated").textContent =
     `最終更新: ${jst.getFullYear()}-${pad(jst.getMonth()+1)}-${pad(jst.getDate())} ${pad(jst.getHours())}:${pad(jst.getMinutes())} JST`;
   $("note").innerHTML =
-    "主催：DeNA Creator Links ／ UNITE 事務所合同トーナメント。<br>" +
+    "主催：DeNA Creator Links ／ UNITE supported by DCL。<br>" +
     `試合日はすべて22:00スタート、${IV}です。` +
     "日程の変更・不戦敗の扱いはルール欄をご確認ください。";
 })();

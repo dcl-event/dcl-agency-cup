@@ -3,10 +3,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>🏆UNITE 事務所合同トーナメント ／ 山割り</title>
+<title>🏆UNITE supported by DCL ／ 山割り</title>
 <link rel="icon" href="assets/dcl_mark.png">
 <link rel="apple-touch-icon" href="assets/dcl_mark.png">
-<meta property="og:title" content="🏆UNITE 事務所合同トーナメント ／ 山割り">
+<meta property="og:title" content="🏆UNITE supported by DCL ／ 山割り">
 <meta property="og:description" content="事務所の垣根を越えた1vs1の勝ち抜き戦。勝ち上がりを見届けてください。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,6 +61,7 @@ header.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
   letter-spacing:.02em;margin:7px 0 2px;color:#fff;
   text-shadow:0 0 32px rgba(232,80,122,.45), 0 2px 0 rgba(0,0,0,.5)}
 .hero .mark em{font-style:normal;color:var(--blood)}
+.hero .sup{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--ink-dim);opacity:.8;margin-top:2px}
 .hero .jp{font-weight:800;font-size:14px;color:var(--ink-dim);margin-top:5px}
 .hero .tagline{font-weight:700;font-size:13px;color:var(--gold-lt);margin-top:9px}
 .hero .metarow{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
@@ -629,7 +630,7 @@ body.intro-on{overflow:hidden}
     <!-- ★大会名は仮。index.html と同じく .word / .mark / fonts.load の3か所を直す -->
     <div class="word">UN<em>I</em>TE<span class="gh r" aria-hidden="true">UNITE</span><span class="gh b" aria-hidden="true">UNITE</span></div>
     <div class="bar"></div>
-    <div class="plate">事務所合同トーナメント</div>
+    <div class="plate">supported by DCL</div>
     <div class="cry">一世一代の名誉を</div>
   </div>
   <div class="skip">Skip ›</div>
@@ -643,8 +644,8 @@ body.intro-on{overflow:hidden}
 <header class="hero">
   <div class="inner">
     <div class="eyebrow">Agency Tournament · Open</div>
-    <div class="mark">UN<em>I</em>TE</div>
-    <div class="jp">UNITE 事務所合同トーナメント ／ 山割り</div>
+    <div class="mark">UN<em>I</em>TE</div><div class="sup">supported by DCL</div>
+    <div class="jp">UNITE supported by DCL ／ 山割り</div>
     <div class="tagline">🔥 事務所の垣根を越えた一本勝負。決勝と3位決定戦は3回勝負。勝ち上がりを見届けてください。</div>
     <div class="metarow" id="metarow"></div>
   </div>
@@ -671,7 +672,7 @@ body.intro-on{overflow:hidden}
   ただ、<b>試合の日までに辞退が出た場合、対戦相手が変わることがあります。</b>
   また、<b>やむを得ない事情でその夜に配信できない場合、その試合は不戦勝になることがあります。</b>
   変更があればこのページでお知らせします。</p>
-<footer>UNITE — supported by DeNA Creator Links</footer>
+<footer>UNITE supported by DCL ／ 主催：DeNA Creator Links</footer>
 </div>
 
 <!-- 歴代優勝者の名簿。王冠はこのファイルから出します -->
@@ -1243,7 +1244,7 @@ if (HAS) {
 /* ── share ── */
 (function(){
   const url = location.href.split("#")[0];
-  const text = "🏆UNITE 事務所合同トーナメント の山割り";
+  const text = "🏆UNITE supported by DCL の山割り";
   $("xBtn").href = "https://twitter.com/intent/tweet?text=" +
     encodeURIComponent(text) + "&url=" + encodeURIComponent(url);
   const btn = $("copyBtn");
