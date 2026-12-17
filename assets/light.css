@@ -1,4 +1,4 @@
-/* UNITE テーマ：白ベース＋ピンク・ラベンダー・ローズゴールド。キラキラ多め（女性ライバー向け）
+/* CROSS テーマ：白ベース＋ピンク・ラベンダー・ローズゴールド。キラキラ多め（女性ライバー向け）
    各ページの<style>のあとに読み込んで上書きする */
 :root{
   --void:#fff7fb; --panel:#ffffff; --panel2:#fffafd; --sunk:#fdf2f8;
@@ -50,7 +50,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
 .hero::after{opacity:.5}
 .hero .inner{position:relative}
 
-/* UNITE：グラデ文字＋光が通る（PRIDEと同じ仕掛けを明るい色で） */
+/* CROSS：グラデ文字＋光が通る（PRIDEと同じ仕掛けを明るい色で） */
 .hero .mark,#intro .word{
   background-image:
     linear-gradient(104deg,transparent 0%,transparent 42%,rgba(255,255,255,.95) 49%,#fff 50%,rgba(255,255,255,.95) 51%,transparent 58%,transparent 100%),
@@ -63,7 +63,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
 .hero .mark em,#intro .word em{-webkit-text-fill-color:transparent !important;color:transparent !important;background:none !important}
 .hero .sup{color:var(--muted) !important;letter-spacing:.2em}
 
-/* UNITEの周りで光る星 */
+/* CROSSの周りで光る星 */
 .hero .mark{position:relative}
 .hero .mark::before,.hero .mark::after{content:"✦";position:absolute;font-family:sans-serif;
   -webkit-text-fill-color:#ff7eb0;color:#ff7eb0;text-shadow:0 0 6px #fff,0 0 12px #ffb3d1,0 0 22px #f0508a;

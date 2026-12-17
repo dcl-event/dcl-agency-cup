@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UNITE ストーリー素材</title>
+<title>CROSS ストーリー素材</title>
 <meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Jost:wght@600;700;800&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -22,7 +22,7 @@ p.note{font-size:13px;color:#7a6680;line-height:1.8;margin:0 0 18px}
 </head>
 <body>
 <div class="wrap">
-  <h1>UNITE ストーリー素材（1080×1920）</h1>
+  <h1>CROSS ストーリー素材（1080×1920）</h1>
   <p class="note">assets/cup-data.js の中身から自動で作ります。対戦カードは2人がそろった試合だけ、勝者は結果が入った試合だけ出ます。<br>
   「保存」で PNG を保存 → そのままストーリーに使えます。仮の名前で見たいときは末尾に <b>?demo=1</b>。</p>
   <div class="grid" id="grid"></div>
@@ -73,11 +73,11 @@ async function base(ctx, mark){
   ctx.fillStyle="#3a2a40"; ctx.font="700 34px Jost"; ctx.textAlign="left"; ctx.fillText("DeNA Creator Links", W/2-122, 148);
 }
 
-function unite(ctx, y, size){
+function cross(ctx, y, size){
   ctx.textAlign="center"; ctx.font=`${size}px Anton`;
-  const w=ctx.measureText("UNITE").width;
+  const w=ctx.measureText("CROSS").width;
   ctx.save(); ctx.shadowColor="rgba(240,80,138,.35)"; ctx.shadowBlur=40; ctx.shadowOffsetY=10;
-  ctx.fillStyle=gradH(ctx,W/2-w/2,W/2+w/2); ctx.fillText("UNITE",W/2,y); ctx.restore();
+  ctx.fillStyle=gradH(ctx,W/2-w/2,W/2+w/2); ctx.fillText("CROSS",W/2,y); ctx.restore();
   // 光のすじ
   ctx.save(); ctx.globalCompositeOperation="source-atop";
   const lg=ctx.createLinearGradient(W/2-w/2,y-size,W/2+w/2,y);
@@ -118,7 +118,7 @@ async function make(kind, data){
   const mark = await loadImg("../assets/dcl_mark.png");
   await base(ctx, mark);
   if(kind==="announce"){
-    unite(ctx,700,330);
+    cross(ctx,700,330);
     pillText(ctx,"ENTRY OPEN",860,"#f0508a","#fff","800 44px Jost");
     card(ctx,110,960,860,620);
     ctx.textAlign="center"; ctx.fillStyle="#5a4660"; ctx.font="700 40px 'Noto Sans JP'"; ctx.fillText("エントリー締切",W/2,1070);
@@ -130,7 +130,7 @@ async function make(kind, data){
   }
   if(kind==="match"){
     const {rd,m}=data, a=ent(m.a), b=ent(m.b);
-    unite(ctx,470,220);
+    cross(ctx,470,220);
     pillText(ctx,`${rd.name}　${rd.date||""} 22:00`,640,"#fff","#d0306c","900 46px 'Noto Sans JP'");
     card(ctx,60,740,960,900);
     const L=290,R=790,Y=1020;
@@ -144,7 +144,7 @@ async function make(kind, data){
   }
   if(kind==="win"){
     const {rd,m}=data, w=ent(m[m.winner]);
-    unite(ctx,470,220);
+    cross(ctx,470,220);
     pillText(ctx,`${rd.name} 勝ち上がり`,640,"#fff","#d0306c","900 46px 'Noto Sans JP'");
     card(ctx,110,720,860,900);
     await avatar(ctx,w,W/2,1000,190);
@@ -155,7 +155,7 @@ async function make(kind, data){
   }
   if(kind==="champ"){
     const w=ent({name:D.champion});
-    unite(ctx,470,220);
+    cross(ctx,470,220);
     pillText(ctx,"👑 CHAMPION",640,"#e79a3c","#fff","800 48px Jost");
     card(ctx,110,720,860,920);
     await avatar(ctx,w,W/2,1010,200);
@@ -177,14 +177,14 @@ function add(title,file,url){
 (async()=>{
   await document.fonts.load("100px Anton"); await document.fonts.load("700 30px Jost"); await document.fonts.load("900 40px 'Noto Sans JP'");
   await document.fonts.ready;
-  add("告知（エントリー受付）","unite_announce.png",await make("announce"));
+  add("告知（エントリー受付）","cross_announce.png",await make("announce"));
   let n=0;
   for(const rd of D.rounds||[]) for(const m of rd.matches||[]){
     n++;
-    if(m.a && m.b) add(`対戦カード：${rd.name} ${m.a.name} vs ${m.b.name}`,`unite_${n}_match.png`,await make("match",{rd,m}));
-    if(m.winner && m[m.winner]) add(`勝ち上がり：${m[m.winner].name}`,`unite_${n}_win.png`,await make("win",{rd,m}));
+    if(m.a && m.b) add(`対戦カード：${rd.name} ${m.a.name} vs ${m.b.name}`,`cross_${n}_match.png`,await make("match",{rd,m}));
+    if(m.winner && m[m.winner]) add(`勝ち上がり：${m[m.winner].name}`,`cross_${n}_win.png`,await make("win",{rd,m}));
   }
-  if(D.champion) add(`優勝：${D.champion}`,"unite_champion.png",await make("champ"));
+  if(D.champion) add(`優勝：${D.champion}`,"cross_champion.png",await make("champ"));
 })();
 </script>
 </body>

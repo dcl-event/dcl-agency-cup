@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>🏆UNITE supported by DCL</title>
+<title>🏆CROSS supported by DCL</title>
 <link rel="icon" href="assets/dcl_mark.png">
 <link rel="apple-touch-icon" href="assets/dcl_mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -833,7 +833,7 @@ body.intro-on{overflow:hidden}
     <div class="streak"></div>
     <div class="kicker">Agency Tournament</div>
     <!-- ★大会名は仮。決まったら .word / .mark / fonts.load の3か所を直す -->
-    <div class="word">UN<em>I</em>TE<span class="gh r" aria-hidden="true">UNITE</span><span class="gh b" aria-hidden="true">UNITE</span></div>
+    <div class="word">CR<em>O</em>SS<span class="gh r" aria-hidden="true">CROSS</span><span class="gh b" aria-hidden="true">CROSS</span></div>
     <div class="bar"></div>
     <div class="plate" id="plate">supported by DCL</div>
   </div>
@@ -846,7 +846,7 @@ body.intro-on{overflow:hidden}
 <header class="hero">
   <div class="inner">
     <div class="eyebrow">Agency Tournament · Open</div>
-    <div class="mark">UN<em>I</em>TE</div><div class="sup">supported by DCL</div>
+    <div class="mark">CR<em>O</em>SS</div><div class="sup">supported by DCL</div>
 
     <div class="metarow" id="metarow"></div>
   </div>
@@ -953,7 +953,7 @@ body.intro-on{overflow:hidden}
 
 <p class="note" id="note"></p>
 
-<footer>UNITE supported by DCL ／ 主催：DeNA Creator Links</footer>
+<footer>CROSS supported by DCL ／ 主催：DeNA Creator Links</footer>
 </div>
 <div id="stickyArea"></div>
 
@@ -1053,7 +1053,7 @@ const HAS = !!(DATA.rounds && DATA.rounds.length);
   $("updated").textContent =
     `最終更新: ${jst.getFullYear()}-${pad(jst.getMonth()+1)}-${pad(jst.getDate())} ${pad(jst.getHours())}:${pad(jst.getMinutes())} JST`;
   $("note").innerHTML =
-    "主催：DeNA Creator Links ／ UNITE supported by DCL。<br>" +
+    "主催：DeNA Creator Links ／ CROSS supported by DCL。<br>" +
     `試合日はすべて22:00スタート、${IV}です。` +
     "日程の変更・不戦敗の扱いはルール欄をご確認ください。";
 })();
@@ -1439,7 +1439,7 @@ function countdownInto(root, target){
   // Anton が来てから走らせる（代替フォント表示中にスラムが終わるのを防ぐ）
   const go = () => { el.classList.add("go"); setTimeout(close, 3000); };
   const fontReady = (document.fonts && document.fonts.load)
-    ? document.fonts.load('400 100px Anton', 'UNITE').catch(() => {})
+    ? document.fonts.load('400 100px Anton', 'CROSS').catch(() => {})
     : Promise.resolve();
   Promise.race([fontReady, new Promise(r => setTimeout(r, 1400))]).then(() => requestAnimationFrame(go));
   let closed = false;
