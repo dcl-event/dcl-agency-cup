@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════
-   CROSS supported by DCL ─ 共有データ
+   CROSS powered by DCL ─ 共有データ
    ここだけ直せば、ライバー向け(index.html)とリスナー向け山割り(bracket.html)が両方変わります。
    形は PRIDE 12月版（pride5-data.js）と同じ。違うのは entrants の agency（所属事務所）だけ。
    ⚠️ ダイヤの実数はこのファイルに書かない（ページに出る可能性があるため）。

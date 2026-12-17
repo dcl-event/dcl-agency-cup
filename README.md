@@ -1,4 +1,4 @@
-# CROSS supported by DCL
+# CROSS powered by DCL
 
 - 企画の大枠：`PLAN.md`
 - ライバー向けページ：`index.html` ／ リスナー向け山割り：`bracket.html`（`?demo=1` でダミー表示）
