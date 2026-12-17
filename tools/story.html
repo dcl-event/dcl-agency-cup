@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UNITE ストーリー素材</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Jost:wght@600;700;800&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Noto Sans JP',sans-serif;background:#fff7fb;color:#2a1d2e}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:20px;margin:0 0 4px}
+p.note{font-size:13px;color:#7a6680;line-height:1.8;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.item{background:#fff;border:1px solid #f6dbe8;border-radius:14px;padding:10px;box-shadow:0 6px 20px rgba(240,80,138,.08)}
+.item img{width:100%;display:block;border-radius:8px}
+.item .t{font-size:12.5px;font-weight:700;margin:8px 2px 6px}
+.item a{display:block;text-align:center;font-size:13px;font-weight:700;color:#fff;background:#f0508a;
+  border-radius:999px;padding:7px 0;text-decoration:none}
+.empty{font-size:13px;color:#a08aa6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>UNITE ストーリー素材（1080×1920）</h1>
+  <p class="note">assets/cup-data.js の中身から自動で作ります。対戦カードは2人がそろった試合だけ、勝者は結果が入った試合だけ出ます。<br>
+  「保存」で PNG を保存 → そのままストーリーに使えます。仮の名前で見たいときは末尾に <b>?demo=1</b>。</p>
+  <div class="grid" id="grid"></div>
+</div>
+<script src="../assets/cup-data.js"></script>
+<script>
+const DEMO = {
+  finalLabel:"1/24(日)", entryDeadline:"2027-01-10T23:59:00+09:00",
+  entrants:[{seed:1,name:"ライバーA1",agency:"DCL"},{seed:8,name:"ライバーB2",agency:"事務所B"},
+    {seed:4,name:"ライバーD1",agency:"事務所D"},{seed:5,name:"ライバーC2",agency:"事務所C"}],
+  rounds:[{name:"1回戦",date:"1/17(日)",matches:[
+    {a:{seed:1,name:"ライバーA1"},b:{seed:8,name:"ライバーB2"},winner:"a"},
+    {a:{seed:4,name:"ライバーD1"},b:{seed:5,name:"ライバーC2"},winner:""}]}],
+  champion:"ライバーA1"
+};
+const D = /[?&]demo=1/.test(location.search) ? DEMO : window.CUP;
+const W = 1080, H = 1920;
+const GRAD = ["#b07ae6","#e566b8","#f0508a","#f58a5a","#f5a020"];
+
+function ent(p){ if(!p) return null;
+  return (D.entrants||[]).find(e => (p.user && e.user===p.user) || e.name===p.name || (p.seed && e.seed===p.seed)) || p; }
+function md(iso){ const d=new Date(iso); return `${d.getMonth()+1}/${d.getDate()}(${"日月火水木金土"[d.getDay()]})`; }
+function loadImg(src){ return new Promise(r=>{ const i=new Image(); i.onload=()=>r(i); i.onerror=()=>r(null); i.src=src; }); }
+
+function gradH(ctx,x0,x1){ const g=ctx.createLinearGradient(x0,0,x1,0);
+  GRAD.forEach((c,i)=>g.addColorStop(i/(GRAD.length-1),c)); return g; }
+
+function sparkle(ctx,x,y,r,color){
+  ctx.save(); ctx.translate(x,y); ctx.fillStyle=color; ctx.shadowColor="#ff9cc4"; ctx.shadowBlur=r*1.4;
+  ctx.beginPath(); for(let i=0;i<8;i++){ const a=i*Math.PI/4, rr=i%2?r*.28:r; ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr); }
+  ctx.closePath(); ctx.fill(); ctx.restore();
+}
+
+async function base(ctx, mark){
+  // 背景
+  let g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,"#ffffff"); g.addColorStop(.55,"#fff3f9"); g.addColorStop(1,"#f6edff");
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  [[540,-60,900,"rgba(255,170,205,.55)"],[0,260,620,"rgba(200,160,255,.40)"],[1080,180,640,"rgba(255,200,160,.40)"],[540,1960,900,"rgba(217,184,255,.45)"]]
+   .forEach(([x,y,r,c])=>{ const rg=ctx.createRadialGradient(x,y,0,x,y,r); rg.addColorStop(0,c); rg.addColorStop(1,"rgba(255,255,255,0)"); ctx.fillStyle=rg; ctx.fillRect(0,0,W,H); });
+  // 光の粒
+  let s=7; const rnd=()=>((s=(s*9301+49297)%233280)/233280);
+  for(let i=0;i<70;i++){ ctx.globalAlpha=.35+rnd()*.6; ctx.fillStyle=["#fff","#ffd6e8","#e9d6ff","#ffe2c4"][i%4];
+    ctx.beginPath(); ctx.arc(rnd()*W,rnd()*H,1.5+rnd()*3.5,0,7); ctx.fill(); }
+  ctx.globalAlpha=1;
+  sparkle(ctx,170,330,34,"#ff7eb0"); sparkle(ctx,930,250,26,"#e7a04a"); sparkle(ctx,960,1640,30,"#c79bff"); sparkle(ctx,120,1720,22,"#ff7eb0");
+  // ロゴ
+  if(mark){ ctx.drawImage(mark, W/2-190, 110, 56, 48); }
+  ctx.fillStyle="#3a2a40"; ctx.font="700 34px Jost"; ctx.textAlign="left"; ctx.fillText("DeNA Creator Links", W/2-122, 148);
+}
+
+function unite(ctx, y, size){
+  ctx.textAlign="center"; ctx.font=`${size}px Anton`;
+  const w=ctx.measureText("UNITE").width;
+  ctx.save(); ctx.shadowColor="rgba(240,80,138,.35)"; ctx.shadowBlur=40; ctx.shadowOffsetY=10;
+  ctx.fillStyle=gradH(ctx,W/2-w/2,W/2+w/2); ctx.fillText("UNITE",W/2,y); ctx.restore();
+  // 光のすじ
+  ctx.save(); ctx.globalCompositeOperation="source-atop";
+  const lg=ctx.createLinearGradient(W/2-w/2,y-size,W/2+w/2,y);
+  lg.addColorStop(.38,"rgba(255,255,255,0)"); lg.addColorStop(.46,"rgba(255,255,255,.85)"); lg.addColorStop(.54,"rgba(255,255,255,0)");
+  ctx.restore();
+  ctx.fillStyle="#a08aa6"; ctx.font="700 30px Jost"; ctx.letterSpacing="8px";
+  ctx.fillText("SUPPORTED BY DCL",W/2,y+60); ctx.letterSpacing="0px";
+}
+
+function pillText(ctx,text,y,bg,fg,font){
+  ctx.font=font; const w=ctx.measureText(text).width+80;
+  ctx.fillStyle=bg; roundRect(ctx,W/2-w/2,y-52,w,76,38); ctx.fill();
+  ctx.fillStyle=fg; ctx.textAlign="center"; ctx.fillText(text,W/2,y);
+}
+function roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function card(ctx,x,y,w,h){ ctx.save(); ctx.shadowColor="rgba(240,80,138,.18)"; ctx.shadowBlur=50; ctx.shadowOffsetY=16;
+  ctx.fillStyle="rgba(255,255,255,.92)"; roundRect(ctx,x,y,w,h,48); ctx.fill(); ctx.restore();
+  const g=ctx.createLinearGradient(x,y,x+w,y+h); g.addColorStop(0,"#d9b8ff"); g.addColorStop(.5,"#ffb3d1"); g.addColorStop(1,"#ffd8b0");
+  ctx.strokeStyle=g; ctx.lineWidth=5; roundRect(ctx,x,y,w,h,48); ctx.stroke(); }
+
+async function avatar(ctx,p,cx,cy,r){
+  const g=ctx.createLinearGradient(cx-r,cy-r,cx+r,cy+r); GRAD.forEach((c,i)=>g.addColorStop(i/4,c));
+  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,r+10,0,7); ctx.fill();
+  ctx.fillStyle="#fff"; ctx.beginPath(); ctx.arc(cx,cy,r+3,0,7); ctx.fill();
+  const img = p && p.user ? await loadImg(`../assets/avatars/${p.user}.webp`) : null;
+  ctx.save(); ctx.beginPath(); ctx.arc(cx,cy,r,0,7); ctx.clip();
+  if(img){ ctx.drawImage(img,cx-r,cy-r,r*2,r*2); }
+  else { const bg=ctx.createLinearGradient(cx-r,cy-r,cx+r,cy+r); bg.addColorStop(0,"#ffe6f1"); bg.addColorStop(1,"#efe2ff");
+    ctx.fillStyle=bg; ctx.fillRect(cx-r,cy-r,r*2,r*2);
+    ctx.fillStyle="#c0709a"; ctx.font=`900 ${r}px 'Noto Sans JP'`; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillText((p&&p.name||"?").slice(0,1),cx,cy+4); ctx.textBaseline="alphabetic"; }
+  ctx.restore();
+}
+function fitText(ctx,text,maxW,weight,size){ let s=size; do{ ctx.font=`${weight} ${s}px 'Noto Sans JP'`; s-=2; }while(ctx.measureText(text).width>maxW && s>20); }
+
+async function make(kind, data){
+  const c=document.createElement("canvas"); c.width=W; c.height=H; const ctx=c.getContext("2d");
+  const mark = await loadImg("../assets/dcl_mark.png");
+  await base(ctx, mark);
+  if(kind==="announce"){
+    unite(ctx,700,330);
+    pillText(ctx,"ENTRY OPEN",860,"#f0508a","#fff","800 44px Jost");
+    card(ctx,110,960,860,620);
+    ctx.textAlign="center"; ctx.fillStyle="#5a4660"; ctx.font="700 40px 'Noto Sans JP'"; ctx.fillText("エントリー締切",W/2,1070);
+    ctx.fillStyle="#2a1d2e"; ctx.font="900 96px 'Noto Sans JP'"; ctx.fillText(D.entryDeadline?md(D.entryDeadline):"",W/2,1190);
+    ctx.fillStyle="#5a4660"; ctx.font="700 40px 'Noto Sans JP'"; ctx.fillText("決勝",W/2,1300);
+    ctx.fillStyle="#2a1d2e"; ctx.font="900 72px 'Noto Sans JP'"; ctx.fillText(D.finalLabel||"",W/2,1390);
+    ctx.fillStyle="#a08aa6"; ctx.font="500 34px 'Noto Sans JP'"; ctx.fillText("複数の事務所のライバーによる勝ち抜き戦",W/2,1500);
+    ctx.fillStyle="#7a6680"; ctx.font="700 36px 'Noto Sans JP'"; ctx.fillText("くわしくは所属事務所の担当まで",W/2,1720);
+  }
+  if(kind==="match"){
+    const {rd,m}=data, a=ent(m.a), b=ent(m.b);
+    unite(ctx,470,220);
+    pillText(ctx,`${rd.name}　${rd.date||""} 22:00`,640,"#fff","#d0306c","900 46px 'Noto Sans JP'");
+    card(ctx,60,740,960,900);
+    const L=290,R=790,Y=1020;
+    await avatar(ctx,a,L,Y,170); await avatar(ctx,b,R,Y,170);
+    ctx.textAlign="center"; ctx.font="130px Anton"; ctx.fillStyle=gradH(ctx,W/2-80,W/2+80); ctx.fillText("VS",W/2,Y+46);
+    for(const [p,x] of [[a,L],[b,R]]){
+      ctx.fillStyle="#2a1d2e"; fitText(ctx,p.name,420,900,58); ctx.fillText(p.name,x,Y+290);
+      ctx.fillStyle="#a08aa6"; ctx.font="700 34px 'Noto Sans JP'"; ctx.fillText(p.agency||"",x,Y+345); }
+    ctx.fillStyle="#5a4660"; ctx.font="700 38px 'Noto Sans JP'"; ctx.fillText("22:00〜 TikTok LIVEで対戦",W/2,1540);
+    ctx.fillStyle="#7a6680"; ctx.font="700 40px 'Noto Sans JP'"; ctx.fillText("ぜひ覗いてみてください",W/2,1790);
+  }
+  if(kind==="win"){
+    const {rd,m}=data, w=ent(m[m.winner]);
+    unite(ctx,470,220);
+    pillText(ctx,`${rd.name} 勝ち上がり`,640,"#fff","#d0306c","900 46px 'Noto Sans JP'");
+    card(ctx,110,720,860,900);
+    await avatar(ctx,w,W/2,1000,190);
+    ctx.textAlign="center"; ctx.font="150px Anton"; ctx.fillStyle=gradH(ctx,W/2-200,W/2+200); ctx.fillText("WIN!",W/2,1360);
+    ctx.fillStyle="#2a1d2e"; fitText(ctx,w.name,780,900,70); ctx.fillText(w.name,W/2,1480);
+    ctx.fillStyle="#a08aa6"; ctx.font="700 36px 'Noto Sans JP'"; ctx.fillText(w.agency||"",W/2,1540);
+    ctx.fillStyle="#7a6680"; ctx.font="700 40px 'Noto Sans JP'"; ctx.fillText("ありがとうございました！",W/2,1760);
+  }
+  if(kind==="champ"){
+    const w=ent({name:D.champion});
+    unite(ctx,470,220);
+    pillText(ctx,"👑 CHAMPION",640,"#e79a3c","#fff","800 48px Jost");
+    card(ctx,110,720,860,920);
+    await avatar(ctx,w,W/2,1010,200);
+    ctx.textAlign="center"; ctx.fillStyle="#2a1d2e"; fitText(ctx,w.name,780,900,80); ctx.fillText(w.name,W/2,1340);
+    ctx.fillStyle="#a08aa6"; ctx.font="700 38px 'Noto Sans JP'"; ctx.fillText(w.agency||"",W/2,1405);
+    ctx.fillStyle="#b8692a"; ctx.font="900 56px 'Noto Sans JP'"; ctx.fillText("初代王者",W/2,1520);
+    sparkle(ctx,300,820,40,"#e7a04a"); sparkle(ctx,790,860,30,"#ff7eb0");
+    ctx.fillStyle="#7a6680"; ctx.font="700 40px 'Noto Sans JP'"; ctx.fillText("ありがとうございました！",W/2,1780);
+  }
+  return c.toDataURL("image/png");
+}
+
+function add(title,file,url){
+  const d=document.createElement("div"); d.className="item";
+  d.innerHTML=`<img src="${url}" alt=""><div class="t">${title}</div><a download="${file}" href="${url}">保存</a>`;
+  document.getElementById("grid").appendChild(d);
+}
+
+(async()=>{
+  await document.fonts.load("100px Anton"); await document.fonts.load("700 30px Jost"); await document.fonts.load("900 40px 'Noto Sans JP'");
+  await document.fonts.ready;
+  add("告知（エントリー受付）","unite_announce.png",await make("announce"));
+  let n=0;
+  for(const rd of D.rounds||[]) for(const m of rd.matches||[]){
+    n++;
+    if(m.a && m.b) add(`対戦カード：${rd.name} ${m.a.name} vs ${m.b.name}`,`unite_${n}_match.png`,await make("match",{rd,m}));
+    if(m.winner && m[m.winner]) add(`勝ち上がり：${m[m.winner].name}`,`unite_${n}_win.png`,await make("win",{rd,m}));
+  }
+  if(D.champion) add(`優勝：${D.champion}`,"unite_champion.png",await make("champ"));
+})();
+</script>
+</body>
+</html>
