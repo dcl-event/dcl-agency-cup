@@ -3,10 +3,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>🏆（仮称）DCL事務所横断トーナメント ／ 山割り</title>
+<title>🏆UNITE 事務所合同トーナメント ／ 山割り</title>
 <link rel="icon" href="assets/dcl_mark.png">
 <link rel="apple-touch-icon" href="assets/dcl_mark.png">
-<meta property="og:title" content="🏆（仮称）DCL事務所横断トーナメント ／ 山割り">
+<meta property="og:title" content="🏆UNITE 事務所合同トーナメント ／ 山割り">
 <meta property="og:description" content="事務所の垣根を越えた1vs1の勝ち抜き戦。勝ち上がりを見届けてください。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -625,11 +625,11 @@ body.intro-on{overflow:hidden}
   <div class="beams"></div><div class="flash"></div>
   <div class="stage">
     <div class="streak"></div>
-    <div class="kicker">DCL Tournament</div>
+    <div class="kicker">Agency Tournament</div>
     <!-- ★大会名は仮。index.html と同じく .word / .mark / fonts.load の3か所を直す -->
-    <div class="word">CR<em>O</em>SS<span class="gh r" aria-hidden="true">CROSS</span><span class="gh b" aria-hidden="true">CROSS</span></div>
+    <div class="word">UN<em>I</em>TE<span class="gh r" aria-hidden="true">UNITE</span><span class="gh b" aria-hidden="true">UNITE</span></div>
     <div class="bar"></div>
-    <div class="plate">DCL事務所横断トーナメント</div>
+    <div class="plate">事務所合同トーナメント</div>
     <div class="cry">一世一代の名誉を</div>
   </div>
   <div class="skip">Skip ›</div>
@@ -642,9 +642,9 @@ body.intro-on{overflow:hidden}
 
 <header class="hero">
   <div class="inner">
-    <div class="eyebrow">DCL Tournament · Open</div>
-    <div class="mark">CR<em>O</em>SS</div>
-    <div class="jp">（仮称）DCL事務所横断トーナメント ／ 山割り</div>
+    <div class="eyebrow">Agency Tournament · Open</div>
+    <div class="mark">UN<em>I</em>TE</div>
+    <div class="jp">UNITE 事務所合同トーナメント ／ 山割り</div>
     <div class="tagline">🔥 事務所の垣根を越えた一本勝負。決勝と3位決定戦は3回勝負。勝ち上がりを見届けてください。</div>
     <div class="metarow" id="metarow"></div>
   </div>
@@ -671,7 +671,7 @@ body.intro-on{overflow:hidden}
   ただ、<b>試合の日までに辞退が出た場合、対戦相手が変わることがあります。</b>
   また、<b>やむを得ない事情でその夜に配信できない場合、その試合は不戦勝になることがあります。</b>
   変更があればこのページでお知らせします。</p>
-<footer>DeNA Creator Links — DCL Tournament</footer>
+<footer>UNITE — supported by DeNA Creator Links</footer>
 </div>
 
 <!-- 歴代優勝者の名簿。王冠はこのファイルから出します -->
@@ -1227,7 +1227,7 @@ if (HAS) {
   // Anton が来てから走らせる（代替フォント表示中にスラムが終わるのを防ぐ）
   const go = () => { el.classList.add("go"); setTimeout(close, 3000); };
   const fontReady = (document.fonts && document.fonts.load)
-    ? document.fonts.load('400 100px Anton', 'CROSS').catch(() => {})
+    ? document.fonts.load('400 100px Anton', 'UNITE').catch(() => {})
     : Promise.resolve();
   Promise.race([fontReady, new Promise(r => setTimeout(r, 1400))]).then(() => requestAnimationFrame(go));
   let closed = false;
@@ -1243,7 +1243,7 @@ if (HAS) {
 /* ── share ── */
 (function(){
   const url = location.href.split("#")[0];
-  const text = "🏆（仮称）DCL事務所横断トーナメント の山割り";
+  const text = "🏆UNITE 事務所合同トーナメント の山割り";
   $("xBtn").href = "https://twitter.com/intent/tweet?text=" +
     encodeURIComponent(text) + "&url=" + encodeURIComponent(url);
   const btn = $("copyBtn");
